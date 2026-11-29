@@ -29,18 +29,18 @@ perpetual motion, scaling screenshots, or repeated fade-and-rise transitions.
 
 **SHOTS:**
 
-| Time    | Screen recording                     | On-screen line                                                                     | Cause into next shot                                           |
-| ------- | ------------------------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 0–8 s   | `showcase-answer.mp4`                | “A return question arrives” / “A visitor asks in the storefront widget”            | The question points into the help content.                     |
-| 8–16 s  | `showcase-knowledge.mp4`             | “Check the help content” / “Review matching passages before relying on an answer”  | The matched content leads to answer evidence.                  |
-| 16–23 s | `showcase-answer-trace.mp4`          | “Keep answers inspectable” / “Review retrieved sources and model details”          | The evidence view yields to the support thread.                |
-| 23–37 s | `showcase-handoff.mp4`               | “Offer a human handoff” / “The visitor confirms and stays in the same chat”        | The request arrives in the team inbox.                         |
-| 37–44 s | `showcase-agent-reply.mp4`           | “Give agents the context” / “The agent replies in that conversation”               | The completed exchange reveals configurable behavior.          |
-| 44–52 s | `showcase-widget-interactions.mp4`   | “Shape the welcome” / “Choose links, quick replies, and bounded form fields”       | Admin configuration leads to operator controls.                |
-| 52–59 s | `showcase-controls.mp4`              | “Set boundaries for AI” / “Review privacy and read-only tool controls”             | Defined rules make handoffs predictable.                       |
-| 59–67 s | `showcase-agent-operations.mp4`      | “Configure team handoffs” / “Choose availability, assignment, and service targets” | Team work generates operational signals.                       |
-| 67–75 s | `showcase-insights.mp4`              | “Improve the knowledge base” / “Find repeat questions that need coverage”          | The support loop closes on the next customer.                  |
-| 75–80 s | Silver field; the product window clears before the final line | “Grounded answers. Human replies. Operator control.” | Hold the sentence for 2.5 s; end without a separate logo card. |
+| Time    | Screen recording                                              | On-screen line                                                                     | Cause into next shot                                           |
+| ------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 0–8 s   | `showcase-answer.mp4`                                         | “A return question arrives” / “A visitor asks in the storefront widget”            | The question points into the help content.                     |
+| 8–16 s  | `showcase-knowledge.mp4`                                      | “Check the help content” / “Review matching passages before relying on an answer”  | The matched content leads to answer evidence.                  |
+| 16–23 s | `showcase-answer-trace.mp4`                                   | “Keep answers inspectable” / “Review retrieved sources and model details”          | The evidence view yields to the support thread.                |
+| 23–37 s | `showcase-handoff.mp4`                                        | “Offer a human handoff” / “The visitor confirms and stays in the same chat”        | The request arrives in the team inbox.                         |
+| 37–44 s | `showcase-agent-reply.mp4`                                    | “Give agents the context” / “The agent replies in that conversation”               | The completed exchange reveals configurable behavior.          |
+| 44–52 s | `showcase-widget-interactions.mp4`                            | “Shape the welcome” / “Choose links, quick replies, and bounded form fields”       | Admin configuration leads to operator controls.                |
+| 52–59 s | `showcase-controls.mp4`                                       | “Set boundaries for AI” / “Review privacy and read-only tool controls”             | Defined rules make handoffs predictable.                       |
+| 59–67 s | `showcase-agent-operations.mp4`                               | “Configure team handoffs” / “Choose availability, assignment, and service targets” | Team work generates operational signals.                       |
+| 67–75 s | `showcase-insights.mp4`                                       | “Improve the knowledge base” / “Find repeat questions that need coverage”          | The support loop closes on the next customer.                  |
+| 75–80 s | Silver field; the product window clears before the final line | “Grounded answers. Human replies. Operator control.”                               | Hold the sentence for 2.5 s; end without a separate logo card. |
 
 **BANNED:** Invented dashboard data; text over a dimmed screen; 3-card feature list; generic dark
 void, neon, gradients, particles, glass cards, decorative corner labels, logo watermark, tiny UI
