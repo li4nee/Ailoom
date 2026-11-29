@@ -29,20 +29,20 @@
 
 Six separate, narrated tours cover the setup and the main customer, agent, and admin workflows. Each is about a minute long, uses the same voice, and includes English captions. Select a poster to play a video.
 
-| Set up and integrate | Configure the customer experience |
-| --- | --- |
+| Set up and integrate                                                                                                                                                          | Configure the customer experience                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [![Set up AiLoom, add the widget, and connect integrations](docs/assets/workflow-setup-integrations-poster.jpg)](videos/ailoom-tour/renders/workflows/setup-integrations.mp4) | [![Configure cards, quick replies, and a support form](docs/assets/workflow-widget-experience-poster.jpg)](videos/ailoom-tour/renders/workflows/widget-experience.mp4) |
-| [Play setup and integration](videos/ailoom-tour/renders/workflows/setup-integrations.mp4) | [Play the widget walkthrough](videos/ailoom-tour/renders/workflows/widget-experience.mp4) |
+| [Play setup and integration](videos/ailoom-tour/renders/workflows/setup-integrations.mp4)                                                                                     | [Play the widget walkthrough](videos/ailoom-tour/renders/workflows/widget-experience.mp4)                                                                              |
 
-| Ground answers in knowledge | Bring a person into the conversation |
-| --- | --- |
+| Ground answers in knowledge                                                                                                                                                  | Bring a person into the conversation                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [![Add knowledge, test retrieval, and inspect answer evidence](docs/assets/workflow-grounded-answers-poster.jpg)](videos/ailoom-tour/renders/workflows/grounded-answers.mp4) | [![Route a customer handoff to an agent](docs/assets/workflow-human-handoff-poster.jpg)](videos/ailoom-tour/renders/workflows/human-handoff.mp4) |
-| [Play the knowledge walkthrough](videos/ailoom-tour/renders/workflows/grounded-answers.mp4) | [Play the handoff walkthrough](videos/ailoom-tour/renders/workflows/human-handoff.mp4) |
+| [Play the knowledge walkthrough](videos/ailoom-tour/renders/workflows/grounded-answers.mp4)                                                                                  | [Play the handoff walkthrough](videos/ailoom-tour/renders/workflows/human-handoff.mp4)                                                           |
 
-| Keep tools inside admin limits | Measure and improve answer quality |
-| --- | --- |
+| Keep tools inside admin limits                                                                                                                                              | Measure and improve answer quality                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [![Review bounded API and MCP tools and privacy controls](docs/assets/workflow-safe-tools-privacy-poster.jpg)](videos/ailoom-tour/renders/workflows/safe-tools-privacy.mp4) | [![Inspect traces, evaluations, prompt releases, and knowledge gaps](docs/assets/workflow-answer-quality-poster.jpg)](videos/ailoom-tour/renders/workflows/answer-quality.mp4) |
-| [Play the tools and privacy walkthrough](videos/ailoom-tour/renders/workflows/safe-tools-privacy.mp4) | [Play the answer quality walkthrough](videos/ailoom-tour/renders/workflows/answer-quality.mp4) |
+| [Play the tools and privacy walkthrough](videos/ailoom-tour/renders/workflows/safe-tools-privacy.mp4)                                                                       | [Play the answer quality walkthrough](videos/ailoom-tour/renders/workflows/answer-quality.mp4)                                                                                 |
 
 The demos use synthetic Northwind Outfitters data and a mock AI provider in a local workspace. The answer trace is seeded with retrieved evidence; no shared public sandbox is available.
 
@@ -50,13 +50,13 @@ The demos use synthetic Northwind Outfitters data and a mock AI provider in a lo
 
 These labeled screenshots show the controls and inbox details at a glance.
 
-| Widget interactions | Routing and service targets |
-| --- | --- |
+| Widget interactions                                                                                                                                    | Routing and service targets                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [![Admin-configured bounded support form](docs/assets/screenshot-showcase-interaction-form.png)](docs/assets/screenshot-showcase-interaction-form.png) | [![Agent presence, least-loaded assignment, and capacity](docs/assets/screenshot-showcase-operations.png)](docs/assets/screenshot-showcase-operations.png) |
-| [![Customer quick reply in the widget](docs/assets/screenshot-showcase-quick-reply.png)](docs/assets/screenshot-showcase-quick-reply.png) | [![Response and resolution targets for handoffs](docs/assets/screenshot-showcase-sla.png)](docs/assets/screenshot-showcase-sla.png) |
-| [![Visitor handoff request in the team inbox](docs/assets/screenshot-showcase-inbox.png)](docs/assets/screenshot-showcase-inbox.png) | [![Agent reply in the shared conversation](docs/assets/screenshot-showcase-agent-reply.png)](docs/assets/screenshot-showcase-agent-reply.png) |
-| [![Support volume, feedback, tokens, and cost](docs/assets/screenshot-showcase-usage.png)](docs/assets/screenshot-showcase-usage.png) | [![Repeated unanswered questions to improve source coverage](docs/assets/screenshot-showcase-insights.png)](docs/assets/screenshot-showcase-insights.png) |
-| [![Choose categories to redact before provider requests](docs/assets/screenshot-showcase-privacy.png)](docs/assets/screenshot-showcase-privacy.png) | [![Review tool inputs, scope, and output fields](docs/assets/screenshot-showcase-tools.png)](docs/assets/screenshot-showcase-tools.png) |
+| [![Customer quick reply in the widget](docs/assets/screenshot-showcase-quick-reply.png)](docs/assets/screenshot-showcase-quick-reply.png)              | [![Response and resolution targets for handoffs](docs/assets/screenshot-showcase-sla.png)](docs/assets/screenshot-showcase-sla.png)                        |
+| [![Visitor handoff request in the team inbox](docs/assets/screenshot-showcase-inbox.png)](docs/assets/screenshot-showcase-inbox.png)                   | [![Agent reply in the shared conversation](docs/assets/screenshot-showcase-agent-reply.png)](docs/assets/screenshot-showcase-agent-reply.png)              |
+| [![Support volume, feedback, tokens, and cost](docs/assets/screenshot-showcase-usage.png)](docs/assets/screenshot-showcase-usage.png)                  | [![Repeated unanswered questions to improve source coverage](docs/assets/screenshot-showcase-insights.png)](docs/assets/screenshot-showcase-insights.png)  |
+| [![Choose categories to redact before provider requests](docs/assets/screenshot-showcase-privacy.png)](docs/assets/screenshot-showcase-privacy.png)    | [![Review tool inputs, scope, and output fields](docs/assets/screenshot-showcase-tools.png)](docs/assets/screenshot-showcase-tools.png)                    |
 
 To run the seeded demo after starting the local development stack:
 

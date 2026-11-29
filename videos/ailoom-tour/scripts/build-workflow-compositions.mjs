@@ -50,7 +50,10 @@ const getBeatTiming = (beats, sentences, voiceDuration) => {
     cumulativeWeight += weights[index];
     const rawEnd = (cumulativeWeight / totalWeight) * voiceDuration;
     const start = Math.max(0, rawStart - (index === 0 ? 0 : TRANSITION_SECONDS / 2));
-    const end = Math.min(voiceDuration, rawEnd + (index === beats.length - 1 ? 0 : TRANSITION_SECONDS / 2));
+    const end = Math.min(
+      voiceDuration,
+      rawEnd + (index === beats.length - 1 ? 0 : TRANSITION_SECONDS / 2),
+    );
 
     return {
       ...beat,
@@ -279,7 +282,8 @@ for (const video of manifest.videos) {
   const beats = getBeatTiming(video.beats, sentences, voiceDuration);
   for (const beat of beats) {
     const sourceDuration = beat.kind === 'video' ? durations.video[beat.asset] : undefined;
-    if (beat.kind === 'video' && !sourceDuration) throw new Error(`Missing video duration for ${beat.asset}.`);
+    if (beat.kind === 'video' && !sourceDuration)
+      throw new Error(`Missing video duration for ${beat.asset}.`);
     writeFileSync(
       join(scenesDir, `${video.slug}-beat-${String(beat.index + 1).padStart(2, '0')}.html`),
       renderBeatComposition(video, beat, beat.duration, sourceDuration),
@@ -293,7 +297,9 @@ for (const video of manifest.videos) {
   indexHosts.push(
     `      <div id="${video.slug}" data-composition-id="${video.slug}" data-composition-src="compositions/workflows/${video.slug}.html" data-start="${seconds(workflowStart)}" data-duration="${rootDuration}" data-track-index="0" data-track-kind="graphics" data-width="${FRAME_WIDTH}" data-height="${FRAME_HEIGHT}"></div>`,
   );
-  process.stdout.write(`${video.slug}: ${seconds(voiceDuration)}s narration, ${beats.length} visual beats\n`);
+  process.stdout.write(
+    `${video.slug}: ${seconds(voiceDuration)}s narration, ${beats.length} visual beats\n`,
+  );
   workflowStart += rootDuration;
 }
 
@@ -304,7 +310,8 @@ for (const { video, composition } of renderEntries) {
 
 const currentIndex = readFileSync(INDEX_PATH, 'utf8');
 const marker = '      <!-- WORKFLOW SHOWCASES -->';
-if (!currentIndex.includes(marker)) throw new Error(`Add the workflow host marker to ${INDEX_PATH} before building.`);
+if (!currentIndex.includes(marker))
+  throw new Error(`Add the workflow host marker to ${INDEX_PATH} before building.`);
 const totalDuration = seconds(workflowStart);
 const workflowIds = manifest.videos.map(({ slug }) => slug).join('|');
 const hostsRemoved = currentIndex.replace(
