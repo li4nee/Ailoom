@@ -2,7 +2,7 @@
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { WidgetConfig, WidgetMessage } from '@app/shared';
+import type { CustomerUpload, WidgetConfig, WidgetMessage } from '@app/shared';
 
 import { initialState, type WidgetState } from '../state';
 import { STYLES } from '../styles.css';
@@ -66,7 +66,7 @@ function drawPanel(state: WidgetState) {
     onConversationRate: vi.fn(),
     onRatingDismiss: vi.fn(),
     onRetry: vi.fn(),
-    onUpload: vi.fn(() =>
+    onUpload: vi.fn<() => Promise<CustomerUpload & { previewText: string | null }>>(() =>
       Promise.resolve({
         id: '0193a111-2222-7333-8444-555555555566',
         filename: 'receipt.txt',

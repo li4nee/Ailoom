@@ -9,7 +9,6 @@ import type {
   WidgetConfig,
   WidgetConversation,
 } from '@app/shared';
-import { customerUploadSchema } from '@app/shared';
 
 import type { AltchaChallenge } from '../../challenge/solve';
 import type { WidgetStreamEvent } from './events';
@@ -177,6 +176,21 @@ export function createClient(options: CreateClientOptions): WidgetClient {
     return value as Record<string, unknown>;
   }
 
+  function customerUpload(value: unknown): CustomerUpload {
+    const parsed = objectOf(value);
+    if (
+      typeof parsed['id'] !== 'string' ||
+      typeof parsed['filename'] !== 'string' ||
+      typeof parsed['mimeType'] !== 'string' ||
+      typeof parsed['sizeBytes'] !== 'number' ||
+      typeof parsed['createdAt'] !== 'string' ||
+      typeof parsed['downloadUrl'] !== 'string'
+    ) {
+      throw new Error('Unexpected upload response.');
+    }
+    return parsed as unknown as CustomerUpload;
+  }
+
   const client: WidgetClient = {
     async challenge() {
       const response = await request(
@@ -338,7 +352,7 @@ export function createClient(options: CreateClientOptions): WidgetClient {
       );
       const body = await json(response);
       if (!Array.isArray(body)) throw new Error('Unexpected uploads response.');
-      return body.map((upload) => customerUploadSchema.parse(upload));
+      return body.map(customerUpload);
     },
 
     async deleteUpload(conversationId, uploadId) {
