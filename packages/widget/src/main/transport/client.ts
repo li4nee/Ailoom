@@ -2,12 +2,14 @@
 import type {
   ConversationMetadata,
   ConversationStatus,
+  CustomerUpload,
   IdentifyContactRequest,
   RateConversationRequest,
   SessionResponse,
   WidgetConfig,
   WidgetConversation,
 } from '@app/shared';
+import { customerUploadSchema } from '@app/shared';
 
 import type { AltchaChallenge } from '../../challenge/solve';
 import type { WidgetStreamEvent } from './events';
@@ -78,6 +80,13 @@ export interface WidgetClient {
   ): Promise<{ status: ConversationStatus; handoffMessage: string }>;
   feedback(messageId: string, rating: 1 | -1): Promise<void>;
   rateConversation(conversationId: string, score: number, comment?: string): Promise<void>;
+  uploadFile(
+    conversationId: string,
+    file: File,
+    consent: boolean,
+  ): Promise<CustomerUpload & { previewText: string | null }>;
+  listUploads(conversationId: string): Promise<CustomerUpload[]>;
+  deleteUpload(conversationId: string, uploadId: string): Promise<void>;
   /** For the live channel; the caller parses the SSE with `readSse`. */
   openEvents(
     conversationId: string,
@@ -139,6 +148,23 @@ export function createClient(options: CreateClientOptions): WidgetClient {
   async function json(response: Response): Promise<unknown> {
     if (!response.ok) throw await errorFrom(response);
     return response.json();
+  }
+
+  async function multipart(path: string, form: FormData, retried = false): Promise<Response> {
+    const headers = new Headers();
+    const token = store.get();
+    if (token !== null) headers.set('Authorization', `Bearer ${token}`);
+    const response = await doFetch(`${base}${path}`, {
+      method: 'POST',
+      headers,
+      body: form,
+      credentials: 'omit',
+    });
+    if (response.status === 401 && !retried) {
+      await client.session();
+      return multipart(path, form, true);
+    }
+    return response;
   }
 
   /**
@@ -276,6 +302,49 @@ export function createClient(options: CreateClientOptions): WidgetClient {
       const response = await request(
         `/conversations/${encodeURIComponent(conversationId)}/rating`,
         { method: 'POST', body: JSON.stringify(requestBody) },
+        true,
+      );
+      if (!response.ok) throw await errorFrom(response);
+    },
+
+    async uploadFile(conversationId, file, consent) {
+      const form = new FormData();
+      form.append('file', file, file.name);
+      form.append('consent', String(consent));
+      const response = await multipart(
+        `/conversations/${encodeURIComponent(conversationId)}/uploads`,
+        form,
+      );
+      const parsed = objectOf(await json(response));
+      if (
+        typeof parsed['id'] !== 'string' ||
+        typeof parsed['filename'] !== 'string' ||
+        typeof parsed['mimeType'] !== 'string' ||
+        typeof parsed['sizeBytes'] !== 'number' ||
+        typeof parsed['createdAt'] !== 'string' ||
+        typeof parsed['downloadUrl'] !== 'string' ||
+        (typeof parsed['previewText'] !== 'string' && parsed['previewText'] !== null)
+      ) {
+        throw new Error('Unexpected upload response.');
+      }
+      return parsed as unknown as CustomerUpload & { previewText: string | null };
+    },
+
+    async listUploads(conversationId) {
+      const response = await request(
+        `/conversations/${encodeURIComponent(conversationId)}/uploads`,
+        { method: 'GET' },
+        true,
+      );
+      const body = await json(response);
+      if (!Array.isArray(body)) throw new Error('Unexpected uploads response.');
+      return body.map((upload) => customerUploadSchema.parse(upload));
+    },
+
+    async deleteUpload(conversationId, uploadId) {
+      const response = await request(
+        `/conversations/${encodeURIComponent(conversationId)}/uploads/${encodeURIComponent(uploadId)}`,
+        { method: 'DELETE' },
         true,
       );
       if (!response.ok) throw await errorFrom(response);
