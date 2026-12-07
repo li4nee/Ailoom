@@ -124,6 +124,9 @@ export class ConversationEntity extends TenantEntity {
   @Column({ type: 'enum', enum: PRIORITIES, enumName: 'priority', default: 'normal' })
   priority!: Priority;
 
+  @Column({ type: 'text', array: true, default: () => "'{}'" })
+  tags!: string[];
+
   /** Inbox sort key. */
   @Column({ type: 'timestamptz', default: () => 'now()' })
   lastMessageAt!: Date;

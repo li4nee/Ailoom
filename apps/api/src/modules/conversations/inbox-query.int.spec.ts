@@ -117,4 +117,24 @@ describe('InboxQuery', () => {
     expect(statements).toHaveLength(1);
     expect(statements[0]).toMatch(/\bLIMIT 10\b/u);
   });
+
+  it('filters inbox rows by workspace-scoped conversation tag', async () => {
+    const { workspaceId, userId } = await seed(3);
+    const rows = await ds.query<{ id: string }[]>(
+      `SELECT id FROM conversations WHERE workspace_id = $1 ORDER BY last_message_at DESC LIMIT 1`,
+      [workspaceId],
+    );
+    const taggedId = rows[0]?.id;
+    if (taggedId === undefined) throw new Error('no seeded conversation');
+    await ds.query(`UPDATE conversations SET tags = ARRAY['billing']::text[] WHERE id = $1`, [
+      taggedId,
+    ]);
+
+    const tagged = await inbox.search(workspaceId, { limit: 10, tag: 'billing' }, userId);
+    const other = await inbox.search(workspaceId, { limit: 10, tag: 'account' }, userId);
+
+    expect(tagged.data.map((row) => row.id)).toEqual([taggedId]);
+    expect(tagged.data[0]?.tags).toEqual(['billing']);
+    expect(other.data).toEqual([]);
+  });
 });
