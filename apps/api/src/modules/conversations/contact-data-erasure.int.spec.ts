@@ -13,7 +13,7 @@ import { ContactDataErasureService } from './contact-data-erasure.service';
 let ds: DataSource;
 let storage: MemoryStorage;
 let audit: AuditWriter;
-let auditRecord: ReturnType<typeof vi.fn>;
+let auditRecord: ReturnType<typeof vi.fn<AuditWriter['record']>>;
 let erasure: ContactDataErasureService;
 
 beforeAll(async () => {
