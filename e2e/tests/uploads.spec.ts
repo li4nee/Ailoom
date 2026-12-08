@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { type APIRequestContext, type APIResponse, type Page, request } from '@playwright/test';
 
-import { expect, test } from '../fixtures';
+import { applyApiSession, expect, test } from '../fixtures';
 import { extractLink, mailpit } from '../mailpit';
 import { BASE_URL, WIDGET_PLATFORM_MODE } from '../stack';
 
@@ -36,12 +36,8 @@ async function authenticate(api: APIRequestContext): Promise<void> {
   await json(await api.post(`${API}/auth/login`, { data: OWNER }));
 }
 
-async function logIn(page: Page): Promise<void> {
-  await page.goto('/login');
-  await page.getByLabel('Email').fill(OWNER.email);
-  await page.getByLabel('Password', { exact: true }).fill(OWNER.password);
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page).toHaveURL(/\/w\//);
+async function logIn(page: Page, api: APIRequestContext): Promise<void> {
+  await applyApiSession(page, api);
 }
 
 test('admins enable compatible visitor uploads and both sides can exchange scanned files', async ({
@@ -78,7 +74,7 @@ test('admins enable compatible visitor uploads and both sides can exchange scann
 
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
-  await logIn(admin);
+  await logIn(admin, api);
   await admin.goto(`/w/${workspace.id}/bots/${bot.id}/behavior`);
   const allowUploads = admin.getByRole('checkbox', { name: 'Allow visitors to attach files' });
   await expect(allowUploads).toBeEnabled();
