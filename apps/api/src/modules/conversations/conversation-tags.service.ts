@@ -13,6 +13,11 @@ import { isUuid, type UserId, type WorkspaceId } from '../../db/ids';
 import { AuditService } from '../audit';
 import { notifyWorkspace } from '../realtime';
 
+function returnedRows<Row>(result: unknown): Row[] {
+  if (!Array.isArray(result)) return [];
+  return result.length === 2 && Array.isArray(result[0]) ? (result[0] as Row[]) : (result as Row[]);
+}
+
 @Injectable()
 export class ConversationTagsService {
   constructor(
@@ -28,15 +33,18 @@ export class ConversationTagsService {
   ): Promise<ConversationTagsResponse> {
     if (!isUuid(conversationId)) throw new AppError('not_found');
     return this.ds.transaction(async (manager) => {
-      const rows = await manager.query<
-        { id: string; bot_id: string; status: ConversationStatus; tags: string[] }[]
-      >(
+      const result: unknown = await manager.query(
         `UPDATE conversations SET tags = $3::text[]
           WHERE workspace_id = $1 AND id = $2
           RETURNING id, bot_id, status, tags`,
         [workspaceId, conversationId, body.tags],
       );
-      const row = rows[0];
+      const row = returnedRows<{
+        id: string;
+        bot_id: string;
+        status: ConversationStatus;
+        tags: string[];
+      }>(result)[0];
       if (row === undefined) throw new AppError('not_found');
       await this.audit.record(
         {

@@ -6,6 +6,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { getTestDataSource, resetDatabase } from '../../../test/helpers/db';
 import { createUser } from '../../../test/helpers/factories';
 import { asUserId, asWorkspaceId, type UserId, type WorkspaceId } from '../../db/ids';
+import { ConversationTagsService } from './conversation-tags.service';
 import { InboxQuery } from './inbox.repository';
 
 let ds: DataSource;
@@ -136,5 +137,31 @@ describe('InboxQuery', () => {
     expect(tagged.data.map((row) => row.id)).toEqual([taggedId]);
     expect(tagged.data[0]?.tags).toEqual(['billing']);
     expect(other.data).toEqual([]);
+  });
+
+  it('updates tags transactionally and unwraps PostgreSQL UPDATE RETURNING rows', async () => {
+    const { workspaceId, userId } = await seed(1);
+    const rows = await ds.query<{ id: string }[]>(
+      `SELECT id FROM conversations WHERE workspace_id = $1 LIMIT 1`,
+      [workspaceId],
+    );
+    const conversationId = rows[0]?.id;
+    if (conversationId === undefined) throw new Error('no seeded conversation');
+    const audit = { record: vi.fn().mockResolvedValue(undefined) };
+    const service = new ConversationTagsService(ds, audit as never);
+
+    await expect(
+      service.update(workspaceId, conversationId, userId, { tags: ['billing'] }),
+    ).resolves.toEqual({ tags: ['billing'] });
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        workspaceId,
+        actorUserId: userId,
+        action: 'conversation.tags_changed',
+        targetId: conversationId,
+        metadata: { tags: ['billing'] },
+      }),
+      expect.anything(),
+    );
   });
 });
