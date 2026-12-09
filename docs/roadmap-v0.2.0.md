@@ -142,6 +142,12 @@ date.
    names managed hosting, plans, billing, usage metering, and quotas as a later phase. This would
    be a separate operating model from today's self-hosted product and needs customer and cost
    validation first.
+7. **Broaden the tool and integration catalog.** AiLoom already supports read-only HTTP/MCP
+   lookups and admin-configured write actions. Future work could add more first-party tools and
+   write-capable integrations for common support workflows. Preserve the current controls: scoped
+   credentials, fixed schemas and destinations, confirmation or approval where configured,
+   idempotency, and independent result verification. Define an integration test and sandbox
+   contract before adding providers.
 
 The older [agentic support roadmap proposal](superpowers/plans/2026-12-03-agentic-support-roadmap.md)
 describes the original target contract and decomposition. Read it as design history; this file and

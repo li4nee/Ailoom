@@ -224,9 +224,11 @@ sandbox-restricted API unit tests and unresolved Trivy image findings. CRM provi
 mixed, and the signed SAML callback does not yet have a full browser scenario.
 
 The product does not ship a managed cloud service, native Shopify or Stripe connectors, or inbound
-customer support channels beyond the website widget. Existing email, Slack, and Zendesk features
-provide notifications or handoff integrations, not full channel adapters. Expanding to channels
-such as WhatsApp, email, and voice is a future direction, not a v0.2.0 commitment. The current open
+customer support channels beyond the website widget, or a broad native write-capable tool catalog.
+Existing email, Slack, and Zendesk features provide notifications or handoff integrations, not full
+channel adapters. AiLoom already has guarded admin-configured write actions; broadening the native
+tool and integration catalog is a future direction. Expanding to inbound channels such as
+WhatsApp, email, and voice is also a future direction, not a v0.2.0 commitment. The current open
 work and proposed next direction are in the [roadmap snapshot](roadmap-v0.2.0.md).
 
 ## Maintainer reading path

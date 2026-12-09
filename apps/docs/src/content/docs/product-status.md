@@ -1,6 +1,6 @@
 ---
 title: Product status and roadmap
-description: Current AiLoom features, known limits, and small improvements planned for future releases.
+description: Current AiLoom features, known limits, and proposed small improvements for future releases.
 ---
 
 **Current release:** v0.2.0 · **Stage:** self-hosted public beta · **Snapshot:** December 9, 2026
@@ -88,6 +88,10 @@ as clean results. See the complete [security and release review](https://github.
   Zendesk handoff tickets are integrations, not full inbound channels.
 - **Hosted cloud and billing:** the product remains self-hosted. A hosted offering, plans, usage
   metering, and quotas would need customer, security, and operating-cost validation first.
+- **A broader tool and integration catalog:** AiLoom already supports read-only HTTP/MCP lookups
+  and fixed, admin-configured write actions. Future tools could add more native integrations and
+  write-capable workflows. Keep scoped credentials, fixed schemas and destinations, configured
+  approval, idempotency, and independent verification as requirements for write tools.
 
 These directions have no release date. The [GitHub issue tracker](https://github.com/li4nee/Ailoom/issues)
 and maintainer [roadmap file](https://github.com/li4nee/Ailoom/blob/main/docs/roadmap-v0.2.0.md)

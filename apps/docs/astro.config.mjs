@@ -94,6 +94,10 @@ export default defineConfig({
             { label: 'Licensing', link: '/licensing/' },
           ],
         },
+        {
+          label: 'Community',
+          items: [{ label: 'Contribute and maintain', link: '/contributing/' }],
+        },
       ],
     }),
   ],
