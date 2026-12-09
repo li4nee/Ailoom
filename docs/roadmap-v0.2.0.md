@@ -142,11 +142,6 @@ date.
    names managed hosting, plans, billing, usage metering, and quotas as a later phase. This would
    be a separate operating model from today's self-hosted product and needs customer and cost
    validation first.
-7. **Consider a visual workflow builder.** Procedures are currently authored through the admin's
-   structured editor and executed by the persisted state machine. A visual graph editor could make
-   more complex workflows easier to review, but should preserve versioning, bounded steps,
-   simulation, guarded transitions, and approval policy. This is also a longer-term idea from the
-   [original specification](spec.md#5-roadmap-overview), with no delivery date.
 
 The older [agentic support roadmap proposal](superpowers/plans/2026-12-03-agentic-support-roadmap.md)
 describes the original target contract and decomposition. Read it as design history; this file and

@@ -223,12 +223,11 @@ The [`v0.2.0 security and release review`](security-review-v0.2.0.md) and
 sandbox-restricted API unit tests and unresolved Trivy image findings. CRM provider verification is
 mixed, and the signed SAML callback does not yet have a full browser scenario.
 
-The product does not ship a managed cloud service, native Shopify or Stripe connectors, inbound
-customer support channels beyond the website widget, or a visual workflow builder. Existing email,
-Slack, and Zendesk features provide notifications or handoff integrations, not full channel
-adapters. Expanding to channels such as WhatsApp, email, and voice is a future direction, not a
-v0.2.0 commitment. The current open work and proposed next direction are in the
-[roadmap snapshot](roadmap-v0.2.0.md).
+The product does not ship a managed cloud service, native Shopify or Stripe connectors, or inbound
+customer support channels beyond the website widget. Existing email, Slack, and Zendesk features
+provide notifications or handoff integrations, not full channel adapters. Expanding to channels
+such as WhatsApp, email, and voice is a future direction, not a v0.2.0 commitment. The current open
+work and proposed next direction are in the [roadmap snapshot](roadmap-v0.2.0.md).
 
 ## Maintainer reading path
 
