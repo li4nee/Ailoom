@@ -1,11 +1,46 @@
 ---
-title: Contribute and maintain AiLoom
-description: Find a first issue, contribute an improvement, or help maintain AiLoom.
+title: Get involved with AiLoom
+description: Try AiLoom with your support team, contribute an improvement, or help maintain the project.
 ---
 
-AiLoom is a self-hosted support platform in public beta. We want more people to help improve the
-product, review changes, and maintain its growing set of services and integrations. First-time
-contributors and experienced developers are both welcome.
+AiLoom is a self-hosted support platform in public beta. We want business owners, support agents,
+first-time contributors, experienced developers, and potential maintainers to help shape it. Bring
+your real support workflows and product feedback, or help improve and maintain the code.
+
+## Business owners and support teams
+
+We are looking for SaaS and ecommerce teams who can evaluate AiLoom against real support work.
+AiLoom is self-hosted: your team runs the application and database and configures its own model,
+email, file-storage, and scanner services. Start with a staging instance or test contacts while you
+assess the workflow and data policies.
+
+Try setting up knowledge-backed answers, the shared inbox, human handoff, and a low-risk configured
+task. Feedback that helps most includes:
+
+- Where setup or connecting your knowledge gets confusing.
+- Which support workflow or integration you cannot complete yet.
+- Whether agents can understand why an answer was given and when a task needs approval.
+- How handoff, assignment, and saved replies fit into an agent's day.
+- The measures you use to judge value, such as response time, verified self-service resolution,
+  escalation rate, or confirmed task completion.
+
+To discuss a pilot, open a topic in
+[GitHub Discussions](https://github.com/li4nee/Ailoom/discussions) with your team type, current
+support setup, and what you would like to evaluate. Keep customer names, conversations, and
+credentials out of public posts. Start with [Getting Started](/getting-started/) and review
+[Data handling](/data-handling/) and [Security](/security/) before connecting services.
+
+## Agents and people testing the widget
+
+Agents and support leads can help by trying the inbox, routing, handoff, internal notes, saved
+replies, agent attachments, and AI drafts. Tell us which steps are hard to find, confusing, or
+slower than your current workflow. If your team invites visitors to test a widget, collect their
+feedback through your own support process; AiLoom does not send visitor conversations or product
+telemetry to the project.
+
+Share product feedback in [GitHub Discussions](https://github.com/li4nee/Ailoom/discussions). If
+you can reproduce a defect, search the [open issues](https://github.com/li4nee/Ailoom/issues) first
+and open or comment on the relevant issue without including private customer data.
 
 ## Your first contribution
 

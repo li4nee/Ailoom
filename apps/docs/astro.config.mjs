@@ -96,7 +96,7 @@ export default defineConfig({
         },
         {
           label: 'Community',
-          items: [{ label: 'Contribute and maintain', link: '/contributing/' }],
+          items: [{ label: 'Get involved', link: '/contributing/' }],
         },
       ],
     }),
