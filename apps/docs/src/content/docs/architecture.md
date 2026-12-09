@@ -5,6 +5,10 @@ description: System architecture and key decisions
 
 AiLoom is a monorepo with a NestJS API, Postgres-backed job queue, pgvector knowledge base, and a Vite admin SPA, all behind Caddy on a single origin.
 
+For the release-specific product inventory, deployment responsibilities, current limitations, and
+maintainer reading path, see the [v0.2.0 product and architecture overview](https://github.com/li4nee/Ailoom/blob/main/docs/project-overview-v0.2.0.md)
+and the [maintainer documentation index](https://github.com/li4nee/Ailoom/blob/main/docs/README.md).
+
 ## Repository layout
 
 ![Repository structure](/assets/repo-structure.svg)
@@ -72,4 +76,6 @@ the configured identity provider. See [Customer uploads](/customer-uploads/),
 | Upload storage and malware scanning       | ADR-014 |
 | Node-SAML service-provider implementation | ADR-015 |
 
-See `docs/adr/` for full decision records.
+See the [ADR index](https://github.com/li4nee/Ailoom/blob/main/docs/adr/README.md) for all accepted
+records and the [v0.2.0 roadmap](https://github.com/li4nee/Ailoom/blob/main/docs/roadmap-v0.2.0.md)
+for open work and security follow-ups.
