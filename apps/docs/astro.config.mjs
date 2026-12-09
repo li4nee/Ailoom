@@ -72,6 +72,7 @@ export default defineConfig({
           label: 'Reference',
           items: [
             { label: 'Configuration', link: '/configuration/' },
+            { label: 'Product status and roadmap', link: '/product-status/' },
             { label: 'Tools and MCP', link: '/tool-calling/' },
             {
               label: 'Providers',
@@ -89,6 +90,7 @@ export default defineConfig({
               ],
             },
             { label: 'Architecture', link: '/architecture/' },
+            { label: 'Architecture decisions', link: '/architecture-decisions/' },
             { label: 'Licensing', link: '/licensing/' },
           ],
         },
