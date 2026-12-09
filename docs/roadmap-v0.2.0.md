@@ -37,17 +37,17 @@ All entries below were open on the snapshot date. Labels and issue status can ch
 
 ### CRM and integration coverage
 
-| Issue | Open work |
-| --- | --- |
-| [#55](https://github.com/li4nee/Ailoom/issues/55) | Add a Salesforce CRM setup guide |
-| [#56](https://github.com/li4nee/Ailoom/issues/56) | Add a Microsoft Dynamics 365 CRM setup guide |
-| [#57](https://github.com/li4nee/Ailoom/issues/57) | Add a Zoho CRM setup guide |
-| [#58](https://github.com/li4nee/Ailoom/issues/58) | Add a Zendesk CRM setup guide |
-| [#59](https://github.com/li4nee/Ailoom/issues/59) | Add a Freshdesk CRM setup guide |
-| [#60](https://github.com/li4nee/Ailoom/issues/60) | Add Freshdesk OAuth authorization |
-| [#61](https://github.com/li4nee/Ailoom/issues/61) | Add an opt-in live CRM sandbox smoke workflow |
+| Issue                                             | Open work                                       |
+| ------------------------------------------------- | ----------------------------------------------- |
+| [#55](https://github.com/li4nee/Ailoom/issues/55) | Add a Salesforce CRM setup guide                |
+| [#56](https://github.com/li4nee/Ailoom/issues/56) | Add a Microsoft Dynamics 365 CRM setup guide    |
+| [#57](https://github.com/li4nee/Ailoom/issues/57) | Add a Zoho CRM setup guide                      |
+| [#58](https://github.com/li4nee/Ailoom/issues/58) | Add a Zendesk CRM setup guide                   |
+| [#59](https://github.com/li4nee/Ailoom/issues/59) | Add a Freshdesk CRM setup guide                 |
+| [#60](https://github.com/li4nee/Ailoom/issues/60) | Add Freshdesk OAuth authorization               |
+| [#61](https://github.com/li4nee/Ailoom/issues/61) | Add an opt-in live CRM sandbox smoke workflow   |
 | [#62](https://github.com/li4nee/Ailoom/issues/62) | Cover OAuth token refresh for each CRM provider |
-| [#63](https://github.com/li4nee/Ailoom/issues/63) | Create Zendesk tickets for opted-in handoffs |
+| [#63](https://github.com/li4nee/Ailoom/issues/63) | Create Zendesk tickets for opted-in handoffs    |
 
 CRM capabilities have different maturity. The
 [provider matrix](integrations/crm-provider-matrix.md) records which contact paths have live
@@ -55,39 +55,39 @@ verification, which are beta, and which OAuth or Zendesk case-sync smokes remain
 
 ### Widget, accessibility, and localization
 
-| Issue | Open work |
-| --- | --- |
-| [#65](https://github.com/li4nee/Ailoom/issues/65) | Add accessibility checks for configured widget interactions |
-| [#104](https://github.com/li4nee/Ailoom/issues/104) | Review Spanish widget copy |
-| [#105](https://github.com/li4nee/Ailoom/issues/105) | Review French widget copy |
-| [#106](https://github.com/li4nee/Ailoom/issues/106) | Review German widget copy |
-| [#107](https://github.com/li4nee/Ailoom/issues/107) | Review Portuguese widget copy |
-| [#108](https://github.com/li4nee/Ailoom/issues/108) | Review Hindi widget copy |
-| [#109](https://github.com/li4nee/Ailoom/issues/109) | Explain how to contribute a widget locale |
-| [#110](https://github.com/li4nee/Ailoom/issues/110) | Explain vision-model requirements for attachments |
-| [#116](https://github.com/li4nee/Ailoom/issues/116) | Cover widget snippet copy feedback in admin tests |
-| [#118](https://github.com/li4nee/Ailoom/issues/118) | Smoke-test non-English widget locales on mobile |
-| [#121](https://github.com/li4nee/Ailoom/issues/121) | Choose a default locale in the widget install screen |
+| Issue                                               | Open work                                                   |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| [#65](https://github.com/li4nee/Ailoom/issues/65)   | Add accessibility checks for configured widget interactions |
+| [#104](https://github.com/li4nee/Ailoom/issues/104) | Review Spanish widget copy                                  |
+| [#105](https://github.com/li4nee/Ailoom/issues/105) | Review French widget copy                                   |
+| [#106](https://github.com/li4nee/Ailoom/issues/106) | Review German widget copy                                   |
+| [#107](https://github.com/li4nee/Ailoom/issues/107) | Review Portuguese widget copy                               |
+| [#108](https://github.com/li4nee/Ailoom/issues/108) | Review Hindi widget copy                                    |
+| [#109](https://github.com/li4nee/Ailoom/issues/109) | Explain how to contribute a widget locale                   |
+| [#110](https://github.com/li4nee/Ailoom/issues/110) | Explain vision-model requirements for attachments           |
+| [#116](https://github.com/li4nee/Ailoom/issues/116) | Cover widget snippet copy feedback in admin tests           |
+| [#118](https://github.com/li4nee/Ailoom/issues/118) | Smoke-test non-English widget locales on mobile             |
+| [#121](https://github.com/li4nee/Ailoom/issues/121) | Choose a default locale in the widget install screen        |
 
 ### Admin, inbox, privacy, and browser tests
 
-| Issue | Open work |
-| --- | --- |
-| [#66](https://github.com/li4nee/Ailoom/issues/66) | Make browser-stack ports and Compose project configurable |
-| [#112](https://github.com/li4nee/Ailoom/issues/112) | Update contact-erasure guidance for v0.2.0 |
-| [#113](https://github.com/li4nee/Ailoom/issues/113) | Document agent keyboard shortcuts |
-| [#114](https://github.com/li4nee/Ailoom/issues/114) | Cover saved-reply manager create and archive flows |
-| [#115](https://github.com/li4nee/Ailoom/issues/115) | Cover revoking another staff session |
-| [#117](https://github.com/li4nee/Ailoom/issues/117) | Cover visitor block controls in admin tests |
+| Issue                                               | Open work                                                                |
+| --------------------------------------------------- | ------------------------------------------------------------------------ |
+| [#66](https://github.com/li4nee/Ailoom/issues/66)   | Make browser-stack ports and Compose project configurable                |
+| [#112](https://github.com/li4nee/Ailoom/issues/112) | Update contact-erasure guidance for v0.2.0                               |
+| [#113](https://github.com/li4nee/Ailoom/issues/113) | Document agent keyboard shortcuts                                        |
+| [#114](https://github.com/li4nee/Ailoom/issues/114) | Cover saved-reply manager create and archive flows                       |
+| [#115](https://github.com/li4nee/Ailoom/issues/115) | Cover revoking another staff session                                     |
+| [#117](https://github.com/li4nee/Ailoom/issues/117) | Cover visitor block controls in admin tests                              |
 | [#120](https://github.com/li4nee/Ailoom/issues/120) | Add saved-reply manager search with safe reorder behavior while filtered |
-| [#122](https://github.com/li4nee/Ailoom/issues/122) | Filter inbox conversations that have attachments |
+| [#122](https://github.com/li4nee/Ailoom/issues/122) | Filter inbox conversations that have attachments                         |
 
 ### Knowledge, procedures, and file retention
 
-| Issue | Open work |
-| --- | --- |
-| [#67](https://github.com/li4nee/Ailoom/issues/67) | Add bounded OCR for scanned PDFs |
-| [#111](https://github.com/li4nee/Ailoom/issues/111) | Add a safe first-procedure example |
+| Issue                                               | Open work                                |
+| --------------------------------------------------- | ---------------------------------------- |
+| [#67](https://github.com/li4nee/Ailoom/issues/67)   | Add bounded OCR for scanned PDFs         |
+| [#111](https://github.com/li4nee/Ailoom/issues/111) | Add a safe first-procedure example       |
 | [#119](https://github.com/li4nee/Ailoom/issues/119) | Schedule cleanup for expired attachments |
 
 Issues #104–#122 contain 19 newly opened contributor tasks; 17 were labeled `good first issue` at

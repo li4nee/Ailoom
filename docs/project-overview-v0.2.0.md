@@ -28,14 +28,14 @@ releases.
 
 ## People and their responsibilities
 
-| Role | Main responsibilities |
-| --- | --- |
-| Operator | Runs the deployment, database, storage, backups, upgrades, email, malware scanner, and model-provider connections. |
-| Workspace owner | Controls workspace ownership, members, roles, credentials, and deletion. |
-| Workspace admin | Configures bots, knowledge, prompts, models, procedures, actions, integrations, and workspace policies. |
-| Agent | Reviews and replies to conversations, handles handoffs, and can approve actions when policy requires it. |
-| Visitor | Uses the embedded widget, supplies consent and verified identity where required, confirms tasks, and can ask for a human. |
-| Contributor or maintainer | Improves a package or product area under the repository's contribution, review, security, and licensing rules. |
+| Role                      | Main responsibilities                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Operator                  | Runs the deployment, database, storage, backups, upgrades, email, malware scanner, and model-provider connections.        |
+| Workspace owner           | Controls workspace ownership, members, roles, credentials, and deletion.                                                  |
+| Workspace admin           | Configures bots, knowledge, prompts, models, procedures, actions, integrations, and workspace policies.                   |
+| Agent                     | Reviews and replies to conversations, handles handoffs, and can approve actions when policy requires it.                  |
+| Visitor                   | Uses the embedded widget, supplies consent and verified identity where required, confirms tasks, and can ask for a human. |
+| Contributor or maintainer | Improves a package or product area under the repository's contribution, review, security, and licensing rules.            |
 
 Authorization is workspace-scoped. Current access and enterprise-auth details are in the
 [staff authentication](../apps/docs/src/content/docs/security/staff-authentication.md) and
@@ -134,13 +134,13 @@ operational caveats live in the linked guides and the [release changelog](../CHA
 
 ### Runtime topology
 
-| Component | Responsibility |
-| --- | --- |
-| Caddy `web` image | TLS and single-origin routing; serves the static admin bundle and proxies API/widget requests. |
-| NestJS API | Admin and widget HTTP routes, authentication and authorization, chat stages, request-time retrieval, and live-event fan-out. |
-| Worker | Executes pg-boss jobs for ingestion, CRM/webhook delivery, email, retention, procedure deadlines, and other asynchronous work. |
-| PostgreSQL 18 + pgvector | Relational source of truth, tenant-scoped records, vectors, pg-boss state, and LISTEN/NOTIFY. |
-| Optional external services | Configured model providers, email delivery, ClamAV, file storage, CRM/helpdesk APIs, and a private egress agent. |
+| Component                  | Responsibility                                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Caddy `web` image          | TLS and single-origin routing; serves the static admin bundle and proxies API/widget requests.                                 |
+| NestJS API                 | Admin and widget HTTP routes, authentication and authorization, chat stages, request-time retrieval, and live-event fan-out.   |
+| Worker                     | Executes pg-boss jobs for ingestion, CRM/webhook delivery, email, retention, procedure deadlines, and other asynchronous work. |
+| PostgreSQL 18 + pgvector   | Relational source of truth, tenant-scoped records, vectors, pg-boss state, and LISTEN/NOTIFY.                                  |
+| Optional external services | Configured model providers, email delivery, ClamAV, file storage, CRM/helpdesk APIs, and a private egress agent.               |
 
 The [system overview diagram](assets/system-overview.svg) shows the main deployment. The
 application does not export product telemetry or phone home; operators control configured external
