@@ -23,8 +23,10 @@ export function WelcomeInteractions({
     if (form === null) return;
     const formElement = event.currentTarget as HTMLFormElement;
     const invalidControls = [
-      ...formElement.querySelectorAll<HTMLInputElement | HTMLSelectElement>(':invalid'),
-    ];
+      ...formElement.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        '[data-interaction-field]',
+      ),
+    ].filter((control) => !control.checkValidity());
     if (invalidControls.length > 0) {
       const invalidIds = new Set<string>();
       for (const control of invalidControls) {
