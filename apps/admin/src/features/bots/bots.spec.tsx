@@ -475,6 +475,7 @@ describe('BotInstall', () => {
     await waitFor(() => {
       expect(screen.getByText(/data-key="pk_live_new"/)).toBeInTheDocument();
     });
+  });
 
   it('defaults to browser language detection and copies the snippet without data-locale', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -527,7 +528,6 @@ describe('BotInstall', () => {
     const expectedAuto = buildEmbedSnippet(window.location.origin, BOT.publicKey);
     expect(snippetEl.textContent).toBe(expectedAuto);
     expect(snippetEl.textContent).not.toContain('data-locale');
-  });
   });
 });
 
