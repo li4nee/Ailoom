@@ -22,13 +22,13 @@ and choose again. Assignment and priority changes are audited and invalidate oth
 Use these shortcuts on the inbox without holding modifier keys. They do not run while focus is in a
 text field, text area, select menu, or editable content.
 
-| Key | Action |
-| --- | --- |
+| Key       | Action                                                                                                                 |
+| --------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `j` / `k` | Move the inbox highlight to the next or previous conversation in the filtered list. The highlight wraps at either end. |
-| `Enter` | Open the highlighted conversation. |
-| `e` | Close the highlighted conversation if it is not already closed. |
-| `a` | Assign the highlighted conversation to yourself. |
-| `/` | Focus the inbox search field. |
+| `Enter`   | Open the highlighted conversation.                                                                                     |
+| `e`       | Close the highlighted conversation if it is not already closed.                                                        |
+| `a`       | Assign the highlighted conversation to yourself.                                                                       |
+| `/`       | Focus the inbox search field.                                                                                          |
 
 In an open conversation, focus the reply text area and press `Cmd+Enter` (macOS) or `Ctrl+Enter`
 to send a non-empty reply. The shortcut does nothing while a send is already in progress.
