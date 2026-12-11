@@ -115,6 +115,27 @@ not include private credentials or customer data.
 5. Open a pull request with the issue link, implementation summary, and verification results.
 6. For a docs-only change without database or API setup, see the [docs-only first-PR walkthrough](https://github.com/li4nee/Ailoom/blob/main/CONTRIBUTING.md#docs-only-first-pr-walkthrough).
 
+### Widget locale contributions
+
+Widget locale JSON files live in `packages/widget/src/main/i18n/`. English (`en.json`) is the
+source of truth; the shipped locales are `en`, `de`, `es`, `fr`, `hi`, and `pt`. When adding a
+locale, copy the English file, translate every message, add its code to `AVAILABLE_LOCALES` in
+`index.ts`, and import the JSON file and add it to the `files` map in `i18n.spec.ts`. The test
+checks that the registry matches the test's imported files and that each locale has the same keys
+and interpolation placeholders as English.
+
+Keep message keys unchanged and preserve placeholders exactly, including their braces (for
+example, `{score}`). Write concise labels and button text that fit the widget's compact layout.
+The configured widget locale is tried before browser language preferences; exact language tags
+and their base language are matched, then English is used. English is bundled, other locales are
+loaded from the versioned widget assets, and a missing or invalid locale file falls back to English.
+
+Run the focused check from the repository root:
+
+```sh
+pnpm --filter @app/widget test src/main/i18n/i18n.spec.ts
+```
+
 For a new security concern, follow the private process in
 [SECURITY.md](https://github.com/li4nee/Ailoom/blob/main/SECURITY.md); do not post exploit details
 in a public issue or discussion.
