@@ -175,7 +175,7 @@ describe('WelcomeInteractions', () => {
     );
   });
 
-  it('rejects answers exceeding the message length limit without sending', async () => {
+  it('clears the length error as overlong answers are corrected', async () => {
     const onSend = vi.fn();
     const fieldIds = ['f1', 'f2', 'f3', 'f4', 'f5'];
     const longFormInteractions: WidgetInteractions = {
@@ -218,6 +218,8 @@ describe('WelcomeInteractions', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }));
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await new Promise((resolve) => setTimeout(resolve, 25));
 
