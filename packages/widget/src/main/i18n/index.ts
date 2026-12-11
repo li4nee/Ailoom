@@ -10,7 +10,7 @@ const english = en as Messages;
 let current: Messages = english;
 
 /** Locales this build ships. Locale files are fetched lazily from the versioned asset bundle. */
-export const AVAILABLE_LOCALES = ['en', 'es', 'fr', 'de', 'pt', 'hi'] as const;
+export const AVAILABLE_LOCALES = ['en', 'es', 'fr', 'de', 'pt', 'hi', 'it'] as const;
 
 export function availableLocales(): string[] {
   return [...AVAILABLE_LOCALES];

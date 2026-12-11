@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** Locales shipped by the embeddable widget (spec §16.3). */
-export const WIDGET_LOCALES = ['en', 'es', 'fr', 'de', 'pt', 'hi'] as const;
+export const WIDGET_LOCALES = ['en', 'es', 'fr', 'de', 'pt', 'hi', 'it'] as const;
 
 export type WidgetLocale = (typeof WIDGET_LOCALES)[number];
 

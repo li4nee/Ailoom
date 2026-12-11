@@ -101,6 +101,7 @@ export const bots = {
     de: 'German (de)',
     pt: 'Portuguese (pt)',
     hi: 'Hindi (hi)',
+    it: 'Italiano (it)',
   },
   snippet: 'Embed snippet',
   copy: 'Copy',

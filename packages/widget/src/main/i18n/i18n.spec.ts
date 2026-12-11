@@ -7,6 +7,7 @@ import es from './es.json';
 import fr from './fr.json';
 import hi from './hi.json';
 import { availableLocales, DEFAULT_LOCALE, loadLocale, pickLocale, t } from './index';
+import it_ from './it.json';
 import pt from './pt.json';
 
 afterEach(() => {
@@ -26,6 +27,12 @@ describe('pickLocale', () => {
     expect(pickLocale('es-MX', ['fr-FR'], availableLocales())).toBe('es');
   });
 
+  it('recognizes Italian by its exact and regional tags', () => {
+    expect(pickLocale('it', [], availableLocales())).toBe('it');
+    expect(pickLocale(null, ['it-IT', 'en-US'], availableLocales())).toBe('it');
+    expect(pickLocale('it-CH', ['de-CH'], availableLocales())).toBe('it');
+  });
+
   it('falls back to English for an unknown language', () => {
     expect(pickLocale('ja', ['ja-JP'], ['en', 'de'])).toBe(DEFAULT_LOCALE);
   });
@@ -33,7 +40,7 @@ describe('pickLocale', () => {
 
 describe('loadLocale and t', () => {
   it('ships a complete message file for every supported locale', () => {
-    const files = { en, es, fr, de, pt, hi };
+    const files = { en, es, fr, de, pt, hi, it: it_ };
     const englishKeys = Object.keys(en).sort();
     const variables = (message: string) =>
       [...message.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();

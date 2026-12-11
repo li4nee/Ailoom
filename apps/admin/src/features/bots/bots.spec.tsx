@@ -573,6 +573,18 @@ describe('BotInstall', () => {
     expect(snippetEl.textContent).toBe(expectedAuto);
     expect(snippetEl.textContent).not.toContain('data-locale');
   });
+
+  it('offers Italian in the locale list and generates data-locale="it"', async () => {
+    mockApi(botRoutes());
+    renderWithQuery(asRole(ADMIN, <BotInstall workspaceId={WS} botId={BOT_ID} />));
+
+    const localeSelect = await screen.findByLabelText(strings.bots.widgetLocale);
+    expect(screen.getByRole('option', { name: 'Italiano (it)' })).toHaveValue('it');
+
+    await userEvent.selectOptions(localeSelect, 'it');
+
+    expect(screen.getByText(/data-key="pk_live_abc"/).textContent).toContain('data-locale="it"');
+  });
 });
 
 describe('BotInstructions', () => {
