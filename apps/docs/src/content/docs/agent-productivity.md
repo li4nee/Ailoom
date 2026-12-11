@@ -73,6 +73,11 @@ masked until an agent chooses to reveal them. Treat contact attributes and CRM d
 data: they remain workspace-scoped and are not copied into public conversation messages by the
 sidebar.
 
+To fulfill a visitor's erasure request, a workspace owner or admin can open one of the visitor's
+conversations, choose **Erase contact** in the sidebar's **Privacy** section, and confirm. The
+[data-handling guide](/data-handling/#retention-and-deletion) describes which workspace records are
+removed and what remains in backups or external services.
+
 ## Saved replies and internal notes
 
 Owners and admins create, edit, reorder, and archive saved replies in workspace settings. Agents
