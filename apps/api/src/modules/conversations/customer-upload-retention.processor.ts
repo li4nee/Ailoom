@@ -16,6 +16,6 @@ export class CustomerUploadRetentionProcessor implements JobHandler<Record<strin
 
   async handle(): Promise<void> {
     const deleted = await this.uploads.deleteExpired();
-    this.logger.info({ deleted }, 'customer uploads retained');
+    this.logger.info({ deleted }, 'expired customer uploads deleted');
   }
 }
