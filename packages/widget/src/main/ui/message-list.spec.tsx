@@ -27,12 +27,16 @@ const scrollHeightDescriptor = Object.getOwnPropertyDescriptor(
   HTMLElement.prototype,
   'scrollHeight',
 );
+const scrollTopDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollTop');
+const nativeScrollTopDescriptor =
+  scrollTopDescriptor ?? Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop');
 
 let container: HTMLDivElement;
 let dimensions = { clientHeight: 100, scrollHeight: 400 };
+let scrollTops = new WeakMap<HTMLElement, number>();
 
 function restoreDescriptor(
-  property: 'clientHeight' | 'scrollHeight',
+  property: 'clientHeight' | 'scrollHeight' | 'scrollTop',
   descriptor?: PropertyDescriptor,
 ) {
   if (descriptor === undefined) {
@@ -84,6 +88,24 @@ beforeEach(() => {
       return this.classList.contains('ailoom-list') ? dimensions.scrollHeight : 0;
     },
   });
+  scrollTops = new WeakMap();
+  Object.defineProperty(HTMLElement.prototype, 'scrollTop', {
+    configurable: true,
+    get(this: HTMLElement) {
+      if (!this.classList.contains('ailoom-list')) {
+        return Number(nativeScrollTopDescriptor?.get?.call(this) ?? 0);
+      }
+      return scrollTops.get(this) ?? 0;
+    },
+    set(this: HTMLElement, value: number) {
+      if (!this.classList.contains('ailoom-list')) {
+        nativeScrollTopDescriptor?.set?.call(this, value);
+        return;
+      }
+      const maxScrollTop = Math.max(0, this.scrollHeight - this.clientHeight);
+      scrollTops.set(this, Math.max(0, Math.min(value, maxScrollTop)));
+    },
+  });
 });
 
 afterEach(async () => {
@@ -92,35 +114,41 @@ afterEach(async () => {
   });
   restoreDescriptor('clientHeight', clientHeightDescriptor);
   restoreDescriptor('scrollHeight', scrollHeightDescriptor);
+  restoreDescriptor('scrollTop', scrollTopDescriptor);
   document.body.replaceChildren();
 });
+
+function expectAtBottom(list: HTMLDivElement): void {
+  expect(list.scrollTop + list.clientHeight).toBe(list.scrollHeight);
+}
 
 describe('MessageList scrolling', () => {
   it('follows new messages and streaming updates until the visitor scrolls away', async () => {
     const first = { ...MESSAGE };
     const list = await draw([first]);
-    expect(list.scrollTop).toBe(400);
+    expectAtBottom(list);
 
     dimensions.scrollHeight = 520;
     await draw([{ ...first, content: 'First answer with another token' }]);
-    expect(list.scrollTop).toBe(520);
+    expectAtBottom(list);
 
     dimensions.scrollHeight = 600;
     await draw([
       { ...first, content: 'First answer complete' },
       { ...MESSAGE, id: 'm2', role: 'agent', content: 'A follow-up' },
     ]);
-    expect(list.scrollTop).toBe(600);
+    expectAtBottom(list);
 
     list.scrollTop = 300;
     await fireScroll(list);
+    const readingPosition = list.scrollTop;
     dimensions.scrollHeight = 720;
     await draw([
       { ...first, content: 'First answer complete' },
       { ...MESSAGE, id: 'm2', role: 'agent', content: 'A follow-up' },
       { ...MESSAGE, id: 'm3', content: 'A new answer' },
     ]);
-    expect(list.scrollTop).toBe(300);
+    expect(list.scrollTop).toBe(readingPosition);
   });
 
   it('follows at exactly 64px from the bottom and stops beyond the threshold', async () => {
@@ -131,16 +159,17 @@ describe('MessageList scrolling', () => {
 
     dimensions.scrollHeight = 640;
     await draw([{ ...MESSAGE, content: 'Updated answer' }]);
-    expect(list.scrollTop).toBe(640);
+    expectAtBottom(list);
 
     list.scrollTop = 640 - dimensions.clientHeight - 65;
     await fireScroll(list);
+    const readingPosition = list.scrollTop;
     dimensions.scrollHeight = 760;
     await draw([
       { ...MESSAGE, content: 'Updated answer' },
       { ...MESSAGE, id: 'm2', content: 'Another answer' },
     ]);
-    expect(list.scrollTop).toBe(475);
+    expect(list.scrollTop).toBe(readingPosition);
 
     list.scrollTop = 760 - dimensions.clientHeight - 64;
     await fireScroll(list);
@@ -150,12 +179,12 @@ describe('MessageList scrolling', () => {
       { ...MESSAGE, id: 'm2', content: 'Another answer' },
       { ...MESSAGE, id: 'm3', content: 'Visitor returned to the bottom' },
     ]);
-    expect(list.scrollTop).toBe(850);
+    expectAtBottom(list);
   });
 
   it('resets the scroll position when the message list becomes empty', async () => {
     const list = await draw([{ ...MESSAGE }]);
-    expect(list.scrollTop).toBe(400);
+    expectAtBottom(list);
 
     await draw([]);
 
