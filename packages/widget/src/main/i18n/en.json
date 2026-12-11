@@ -40,5 +40,16 @@
   "privacy": "Privacy",
   "connecting": "Connecting…",
   "agentJoined": "An agent has joined the conversation.",
-  "poweredBy": "Powered by Ailoom"
+  "poweredBy": "Powered by Ailoom",
+  "welcomeHelpfulLinks": "Helpful links",
+  "welcomePreviousLinks": "Previous links",
+  "welcomeNextLinks": "Next links",
+  "welcomeHelpfulLinksCarousel": "Helpful links carousel",
+  "welcomeOpensInNewTab": "opens in a new tab",
+  "welcomeSuggestedQuestions": "Suggested questions",
+  "welcomeChooseOption": "Choose an option",
+  "welcomeFormRequiredError": "Please complete each required field with a valid answer.",
+  "welcomeFormLengthError": "Please shorten your answers before sending.",
+  "welcomeFormDisclosure": "Your answers are added to this conversation and processed by the support team and configured AI. Don’t include passwords or payment details.",
+  "welcomeFormSubmitted": "Your details were added to the conversation."
 }

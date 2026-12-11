@@ -4,6 +4,8 @@ import { useRef, useState } from 'preact/hooks';
 import type { WidgetInteractions } from '@app/shared';
 import { WIDGET_MESSAGE_MAX_LENGTH } from '@app/shared/widget-limits';
 
+import { t } from '../i18n';
+
 export function WelcomeInteractions({
   interactions,
   onSend,
@@ -35,7 +37,7 @@ export function WelcomeInteractions({
         if (id !== null) invalidIds.add(id);
       }
       setInvalidFieldIds(invalidIds);
-      setFormError('Please complete each required field with a valid answer.');
+      setFormError('welcomeFormRequiredError');
       setFormErrorKind('fields');
       invalidControls[0]?.focus();
       return;
@@ -48,7 +50,7 @@ export function WelcomeInteractions({
       .join('\n');
     const content = `${form.title}\n${answer}`.trim();
     if (content.length > WIDGET_MESSAGE_MAX_LENGTH) {
-      setFormError('Please shorten your answers before sending.');
+      setFormError('welcomeFormLengthError');
       setFormErrorKind('length');
       return;
     }
@@ -63,14 +65,14 @@ export function WelcomeInteractions({
   return (
     <div class="ailoom-interactions">
       {interactions.cards.length > 0 && (
-        <section aria-label="Helpful links" class="ailoom-card-section">
+        <section aria-label={t('welcomeHelpfulLinks')} class="ailoom-card-section">
           {interactions.cards.length > 1 && (
             <div class="ailoom-carousel-controls">
-              <span>Helpful links</span>
+              <span>{t('welcomeHelpfulLinks')}</span>
               <div>
                 <button
                   type="button"
-                  aria-label="Previous links"
+                  aria-label={t('welcomePreviousLinks')}
                   onClick={() => {
                     scrollCards(-240);
                   }}
@@ -91,7 +93,7 @@ export function WelcomeInteractions({
                 </button>
                 <button
                   type="button"
-                  aria-label="Next links"
+                  aria-label={t('welcomeNextLinks')}
                   onClick={() => {
                     scrollCards(240);
                   }}
@@ -117,7 +119,9 @@ export function WelcomeInteractions({
             ref={rail}
             class="ailoom-card-rail"
             role={interactions.cards.length > 1 ? 'region' : undefined}
-            aria-label={interactions.cards.length > 1 ? 'Helpful links carousel' : undefined}
+            aria-label={
+              interactions.cards.length > 1 ? t('welcomeHelpfulLinksCarousel') : undefined
+            }
           >
             {interactions.cards.map((card) => (
               <article key={card.id} class="ailoom-interaction-card">
@@ -128,7 +132,7 @@ export function WelcomeInteractions({
                 {card.description && <p>{card.description}</p>}
                 <a href={card.linkUrl} target="_blank" rel="noopener noreferrer">
                   {card.linkLabel}
-                  <span class="ailoom-sr-only"> (opens in a new tab)</span>
+                  <span class="ailoom-sr-only"> ({t('welcomeOpensInNewTab')})</span>
                 </a>
               </article>
             ))}
@@ -136,7 +140,7 @@ export function WelcomeInteractions({
         </section>
       )}
       {interactions.quickReplies.length > 0 && (
-        <section class="ailoom-quick-replies" aria-label="Suggested questions">
+        <section class="ailoom-quick-replies" aria-label={t('welcomeSuggestedQuestions')}>
           {interactions.quickReplies.map((reply) => (
             <button
               key={reply.id}
@@ -176,7 +180,7 @@ export function WelcomeInteractions({
                     updateInvalidField(field.id, event.currentTarget);
                   }}
                 >
-                  <option value="">Choose an option</option>
+                  <option value="">{t('welcomeChooseOption')}</option>
                   {field.options.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -218,13 +222,10 @@ export function WelcomeInteractions({
               )}
             </label>
           ))}
-          <p class="ailoom-interaction-disclosure">
-            Your answers are added to this conversation and processed by the support team and
-            configured AI. Don’t include passwords or payment details.
-          </p>
+          <p class="ailoom-interaction-disclosure">{t('welcomeFormDisclosure')}</p>
           {formError !== null && (
             <p id="ailoom-interaction-error" role="alert" class="ailoom-error">
-              {formError}
+              {t(formError)}
             </p>
           )}
           <button type="submit">{form.submitLabel}</button>
@@ -232,7 +233,7 @@ export function WelcomeInteractions({
       )}
       {submitted && (
         <p class="ailoom-interaction-confirmation" role="status">
-          Your details were added to the conversation.
+          {t('welcomeFormSubmitted')}
         </p>
       )}
     </div>

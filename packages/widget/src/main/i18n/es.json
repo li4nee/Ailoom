@@ -40,5 +40,16 @@
   "privacy": "Privacidad",
   "connecting": "Conectando…",
   "agentJoined": "Una persona del equipo se ha unido a la conversación.",
-  "poweredBy": "Con tecnología de Ailoom"
+  "poweredBy": "Con tecnología de Ailoom",
+  "welcomeHelpfulLinks": "Enlaces útiles",
+  "welcomePreviousLinks": "Enlaces anteriores",
+  "welcomeNextLinks": "Enlaces siguientes",
+  "welcomeHelpfulLinksCarousel": "Carrusel de enlaces útiles",
+  "welcomeOpensInNewTab": "se abre en una pestaña nueva",
+  "welcomeSuggestedQuestions": "Preguntas sugeridas",
+  "welcomeChooseOption": "Elige una opción",
+  "welcomeFormRequiredError": "Completa cada campo obligatorio con una respuesta válida.",
+  "welcomeFormLengthError": "Acorta tus respuestas antes de enviarlas.",
+  "welcomeFormDisclosure": "Tus respuestas se añaden a esta conversación y el equipo de soporte y la IA configurada las procesan. No incluyas contraseñas ni datos de pago.",
+  "welcomeFormSubmitted": "Tus datos se añadieron a la conversación."
 }

@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { WidgetInteractions } from '@app/shared';
 
+import { loadLocale } from '../i18n';
+import es from '../i18n/es.json';
 import { WelcomeInteractions } from './welcome-interactions';
 
 const INTERACTIONS: WidgetInteractions = {
@@ -52,8 +54,10 @@ beforeEach(() => {
   document.body.replaceChildren(container);
 });
 
-afterEach(() => {
+afterEach(async () => {
   render(null, container);
+  await loadLocale('en', '');
+  vi.unstubAllGlobals();
 });
 
 describe('WelcomeInteractions', () => {
@@ -67,8 +71,11 @@ describe('WelcomeInteractions', () => {
       window.innerHeight = height;
       render(<WelcomeInteractions interactions={INTERACTIONS} onSend={vi.fn()} />, container);
 
+      expect(container.querySelector('[aria-label="Helpful links"]')).not.toBeNull();
       expect(container.querySelector('[aria-label="Helpful links carousel"]')).not.toBeNull();
       expect(container.querySelector('[aria-label="Next links"]')).not.toBeNull();
+      expect(container.querySelector('[aria-label="Previous links"]')).not.toBeNull();
+      expect(container.querySelector('[aria-label="Suggested questions"]')).not.toBeNull();
       expect(container.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer');
       expect(
         container
@@ -83,6 +90,51 @@ describe('WelcomeInteractions', () => {
       );
     },
   );
+
+  it('uses the loaded Spanish dictionary for interface copy and keeps configured content intact', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response(JSON.stringify(es), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+        ),
+      ),
+    );
+    await loadLocale('es', 'https://chat.example.com');
+
+    render(<WelcomeInteractions interactions={INTERACTIONS} onSend={vi.fn()} />, container);
+
+    expect(container.querySelector('[aria-label="Enlaces útiles"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Carrusel de enlaces útiles"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Enlaces anteriores"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Enlaces siguientes"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Preguntas sugeridas"]')).not.toBeNull();
+    expect(container.querySelector('.ailoom-interaction-disclosure')?.textContent).toBe(
+      'Tus respuestas se añaden a esta conversación y el equipo de soporte y la IA configurada las procesan. No incluyas contraseñas ni datos de pago.',
+    );
+
+    expect(container.querySelector('.ailoom-interaction-card h3')?.textContent).toBe(
+      'Shipping help',
+    );
+    expect(container.querySelector('.ailoom-quick-replies button')?.textContent).toBe(
+      'Where is my order?',
+    );
+    expect(container.querySelector('.ailoom-interaction-form h3')?.textContent).toBe(
+      'Contact support',
+    );
+
+    container
+      .querySelector('form')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+      'Completa cada campo obligatorio con una respuesta válida.',
+    );
+  });
 
   it('sends only the configured quick-reply prompt', () => {
     const onSend = vi.fn();
