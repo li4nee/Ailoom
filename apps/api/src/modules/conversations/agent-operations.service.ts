@@ -87,7 +87,13 @@ export class AgentOperationsService {
     const { sla } = policy;
     // Adding zero business minutes resolves to now when the schedule is open, or the next
     // opening otherwise. An empty schedule is the existing 24/7 convention.
-    const nextOpenAt = addBusinessMinutes(now, 0, sla.timeZone, sla.businessHours);
+    const nextOpenAt = addBusinessMinutes(
+      now,
+      0,
+      sla.timeZone,
+      sla.businessHours,
+      sla.dateOverrides,
+    );
     if (nextOpenAt === null) {
       throw new Error('A zero-minute business-hours lookup must resolve.');
     }
@@ -99,7 +105,13 @@ export class AgentOperationsService {
         ? outsideBusinessHours
           ? nextOpenAt
           : null
-        : addBusinessMinutes(now, firstResponseMinutes, sla.timeZone, sla.businessHours);
+        : addBusinessMinutes(
+            now,
+            firstResponseMinutes,
+            sla.timeZone,
+            sla.businessHours,
+            sla.dateOverrides,
+          );
 
     return {
       available: hasOnlineAgent && !outsideBusinessHours,

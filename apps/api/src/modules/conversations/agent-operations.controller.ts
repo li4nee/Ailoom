@@ -3,8 +3,10 @@ import { Body, Controller, Get, Post, Put } from '@nestjs/common';
 import { createZodDto } from 'nestjs-zod';
 
 import {
+  agentOperationsDateOverridesSchema,
   agentOperationsPolicyUpdateSchema,
   agentPresenceUpdateSchema,
+  type AgentOperationsDateOverrides,
   type AgentOperationsPolicy,
   type AgentPresence,
 } from '@app/shared';
@@ -26,6 +28,18 @@ export class AgentOperationsController {
   @RequireRole('admin')
   getPolicy(@CurrentPrincipal() principal: Principal): Promise<AgentOperationsPolicy> {
     return this.operations.getPolicy(this.workspaceOf(principal));
+  }
+
+  @Get('date-overrides')
+  @RequireRole('agent')
+  async getDateOverrides(
+    @CurrentPrincipal() principal: Principal,
+  ): Promise<AgentOperationsDateOverrides> {
+    const { sla } = await this.operations.getPolicy(this.workspaceOf(principal));
+    return agentOperationsDateOverridesSchema.parse({
+      timeZone: sla.timeZone,
+      dateOverrides: sla.dateOverrides,
+    });
   }
 
   @Put()

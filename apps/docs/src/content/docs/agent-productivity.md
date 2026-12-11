@@ -59,10 +59,13 @@ Service targets are configured separately for first response and resolution at e
 The current priority and targets are captured when a new conversation is handed to a person; the
 response clock stops at the first agent
 reply, and the resolution clock stops when the conversation closes. Business hours use the configured
-IANA timezone and repeat weekly. Leave every day empty for a 24/7 schedule. Breaches are checked by
-the background worker about once a minute, appear on the conversation, and notify workspace owners
-and admins. The system does not apply holiday calendars, pause rules, escalation tiers, or automatic
-reassignment.
+IANA timezone and repeat weekly. Owners and admins can add date exceptions in **Settings → Agent
+operations**: an exception replaces that date's weekly hours in the configured timezone, and an
+exception with no intervals closes support for the whole local date. Agents can view the exceptions.
+They are entered manually; AiLoom does not infer holidays or sync a calendar. Leave every weekly day
+empty for a 24/7 schedule outside explicitly closed dates. Breaches are checked by the background
+worker about once a minute, appear on the conversation, and notify workspace owners and admins. The
+system does not apply pause rules, escalation tiers, or automatic reassignment.
 
 Workspace admins can automatically close idle conversations from General settings. Set the idle
 period from 1 to 720 hours; 0 disables auto-close. Conversation activity restarts the timer, and
