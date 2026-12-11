@@ -40,6 +40,7 @@ export default defineConfig({
                 { label: 'HubSpot', link: '/integrations/hubspot/' },
                 { label: 'Pipedrive', link: '/integrations/pipedrive/' },
                 { label: 'Intercom', link: '/integrations/intercom/' },
+                { label: 'Freshdesk', link: '/integrations/freshdesk/' },
               ],
             },
             { label: 'Agent productivity', link: '/agent-productivity/' },
