@@ -29,6 +29,8 @@ Choose a provider guide for its credential setup, access requirements, and a saf
 - [Pipedrive](/integrations/pipedrive/) — connect with a personal API token, or configure OAuth.
 - [Intercom](/integrations/intercom/) — use a private app token for your own workspace, or configure
   OAuth when each customer connects their own workspace.
+- [Zoho CRM](/integrations/zoho/) — choose the API origin for the correct data center before OAuth
+  or manual bearer-token setup.
 - [Freshdesk](/integrations/freshdesk/) — connect with an API key for beta contact-only delivery; no
   Freshdesk OAuth, ticket, or transcript delivery is available.
 

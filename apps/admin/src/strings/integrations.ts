@@ -96,7 +96,7 @@ export const integrations = {
     },
     zoho: {
       permissions:
-        'Contacts: READ, CREATE, and UPDATE. Use ZohoCRM.modules.contacts.READ, ZohoCRM.modules.contacts.CREATE, and ZohoCRM.modules.contacts.UPDATE; avoid ALL-level access.',
+        'Users: READ for the read-only Test connection check. Contacts: READ, CREATE, and UPDATE for contact delivery. AiLoom requests these exact scopes: ZohoCRM.users.READ, ZohoCRM.modules.contacts.READ, ZohoCRM.modules.contacts.CREATE, and ZohoCRM.modules.contacts.UPDATE; avoid ALL-level access.',
       steps: [
         'Use a Zoho CRM Developer Edition or sandbox. Register a server-based OAuth client and add the exact AiLoom callback URL.',
         'Enter the API origin for the account data center, such as https://www.zohoapis.com for US accounts, then choose Continue with OAuth.',
