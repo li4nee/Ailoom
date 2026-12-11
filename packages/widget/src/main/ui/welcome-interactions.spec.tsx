@@ -119,12 +119,28 @@ describe('WelcomeInteractions', () => {
     expect(container.querySelector('.ailoom-interaction-card h3')?.textContent).toBe(
       'Shipping help',
     );
+    expect(container.querySelector('.ailoom-interaction-card p')?.textContent).toBe(
+      'Track an order or read delivery times.',
+    );
     expect(container.querySelector('.ailoom-quick-replies button')?.textContent).toBe(
       'Where is my order?',
     );
     expect(container.querySelector('.ailoom-interaction-form h3')?.textContent).toBe(
       'Contact support',
     );
+    expect(
+      [...container.querySelectorAll('.ailoom-interaction-form label')].map((label) =>
+        (label.firstElementChild?.textContent ?? '').trim(),
+      ),
+    ).toEqual(['Email *', 'Reason *']);
+    expect(
+      [...container.querySelectorAll('.ailoom-interaction-form select option')].map(
+        (option) => option.textContent,
+      ),
+    ).toEqual(['Elige una opción', 'Delivery', 'Refund']);
+    expect(
+      container.querySelector('.ailoom-interaction-form button[type="submit"]')?.textContent,
+    ).toBe('Send to support');
 
     container
       .querySelector('form')
