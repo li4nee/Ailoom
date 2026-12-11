@@ -79,7 +79,7 @@ describe('OAuthFlowService', () => {
     const authorization = new URL(result.authorizationUrl);
     expect(`${authorization.origin}${authorization.pathname}`).toBe(`${accountsUrl}/oauth/v2/auth`);
     expect(authorization.searchParams.get('scope')).toBe(
-      'ZohoCRM.users.READ,ZohoCRM.modules.contacts.READ,ZohoCRM.modules.contacts.CREATE,ZohoCRM.modules.contacts.UPDATE',
+      'ZohoCRM.users.READ,ZohoCRM.modules.contacts.CREATE,ZohoCRM.modules.contacts.WRITE',
     );
     expect(authorization.searchParams.get('access_type')).toBe('offline');
   });

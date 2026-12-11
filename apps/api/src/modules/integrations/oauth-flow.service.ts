@@ -438,9 +438,8 @@ function normalizeScopes(provider: IntegrationProvider, supplied: string[]): str
     case 'zoho':
       return [
         'ZohoCRM.users.READ',
-        'ZohoCRM.modules.contacts.READ',
         'ZohoCRM.modules.contacts.CREATE',
-        'ZohoCRM.modules.contacts.UPDATE',
+        'ZohoCRM.modules.contacts.WRITE',
       ];
     case 'pipedrive':
       return ['contacts:read', 'contacts:full'];

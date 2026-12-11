@@ -72,13 +72,13 @@ scopes, separated with commas as required by Zoho:
 
 ```text
 ZohoCRM.users.READ,
-ZohoCRM.modules.contacts.READ,
 ZohoCRM.modules.contacts.CREATE,
-ZohoCRM.modules.contacts.UPDATE
+ZohoCRM.modules.contacts.WRITE
 ```
 
-`ZohoCRM.users.READ` is needed for AiLoom's read-only **Test connection** check; the three Contacts
-scopes support the connector's contact upsert. Zoho's [Users API](https://www.zoho.com/crm/developer/docs/api/v8/get-users.html),
+`ZohoCRM.users.READ` is needed for AiLoom's read-only **Test connection** check. The Contacts
+`CREATE` and `WRITE` scopes allow Zoho's upsert to insert or update a contact; AiLoom does not make
+a separate Contacts read request. Zoho's [Users API](https://www.zoho.com/crm/developer/docs/api/v8/get-users.html),
 [upsert API](https://www.zoho.com/crm/developer/docs/api/v8/upsert-records.html), and
 [scope format](https://www.zoho.com/crm/developer/docs/api/v8/scopes.html) document these API
 requirements. Zoho access tokens expire; OAuth connections can refresh them while the refresh token
@@ -90,7 +90,7 @@ uses for the authorization-code exchange.
 If you already have a Zoho OAuth access token from a trusted token-acquisition process, choose
 **Zoho CRM**, enter the connection name and matching API origin, paste the access token in **Access
 token or API key**, and choose **Connect**. The token must include the `users.READ` and Contacts
-read/create/update scopes above. AiLoom sends it using Zoho's `Zoho-oauthtoken` authorization format
+create/write scopes above. AiLoom sends it using Zoho's `Zoho-oauthtoken` authorization format
 and encrypts it at rest. Manually supplied tokens do not include a refresh token; when one expires or
 is revoked, connect again with a replacement token. Never paste access or refresh tokens into an
 issue or support message.

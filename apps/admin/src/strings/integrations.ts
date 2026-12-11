@@ -96,11 +96,11 @@ export const integrations = {
     },
     zoho: {
       permissions:
-        'Users: READ for the read-only Test connection check. Contacts: READ, CREATE, and UPDATE for contact delivery. AiLoom requests these exact scopes: ZohoCRM.users.READ, ZohoCRM.modules.contacts.READ, ZohoCRM.modules.contacts.CREATE, and ZohoCRM.modules.contacts.UPDATE; avoid ALL-level access.',
+        'Users: READ for the read-only Test connection check. Contacts: CREATE and WRITE for contact upsert. AiLoom requests these exact scopes: ZohoCRM.users.READ, ZohoCRM.modules.contacts.CREATE, and ZohoCRM.modules.contacts.WRITE; avoid ALL-level access.',
       steps: [
         'Use a Zoho CRM Developer Edition or sandbox. Register a server-based OAuth client and add the exact AiLoom callback URL.',
         'Enter the API origin for the account data center, such as https://www.zohoapis.com for US accounts, then choose Continue with OAuth.',
-        'The instance operator must configure the Zoho client ID and secret in CRM_OAUTH_CLIENTS. AiLoom requests contact read/create/update scopes and refreshes expiring tokens.',
+        'The instance operator must configure the Zoho client ID and secret in CRM_OAUTH_CLIENTS. AiLoom requests the users-read and contact create/write scopes and refreshes expiring tokens.',
       ],
       url: 'https://www.zoho.com/crm/developer/docs/api/v8/access-refresh.html',
     },
