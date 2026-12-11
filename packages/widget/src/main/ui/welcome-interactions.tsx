@@ -37,7 +37,7 @@ export function WelcomeInteractions({
         if (id !== null) invalidIds.add(id);
       }
       setInvalidFieldIds(invalidIds);
-      setFormError('welcomeFormRequiredError');
+      setFormError('formRequiredError');
       setFormErrorKind('fields');
       invalidControls[0]?.focus();
       return;
@@ -50,7 +50,7 @@ export function WelcomeInteractions({
       .join('\n');
     const content = `${form.title}\n${answer}`.trim();
     if (content.length > WIDGET_MESSAGE_MAX_LENGTH) {
-      setFormError('welcomeFormLengthError');
+      setFormError('formLengthError');
       setFormErrorKind('length');
       return;
     }
@@ -65,14 +65,14 @@ export function WelcomeInteractions({
   return (
     <div class="ailoom-interactions">
       {interactions.cards.length > 0 && (
-        <section aria-label={t('welcomeHelpfulLinks')} class="ailoom-card-section">
+        <section aria-label={t('helpfulLinks')} class="ailoom-card-section">
           {interactions.cards.length > 1 && (
             <div class="ailoom-carousel-controls">
-              <span>{t('welcomeHelpfulLinks')}</span>
+              <span>{t('helpfulLinks')}</span>
               <div>
                 <button
                   type="button"
-                  aria-label={t('welcomePreviousLinks')}
+                  aria-label={t('previousLinks')}
                   onClick={() => {
                     scrollCards(-240);
                   }}
@@ -93,7 +93,7 @@ export function WelcomeInteractions({
                 </button>
                 <button
                   type="button"
-                  aria-label={t('welcomeNextLinks')}
+                  aria-label={t('nextLinks')}
                   onClick={() => {
                     scrollCards(240);
                   }}
@@ -119,9 +119,7 @@ export function WelcomeInteractions({
             ref={rail}
             class="ailoom-card-rail"
             role={interactions.cards.length > 1 ? 'region' : undefined}
-            aria-label={
-              interactions.cards.length > 1 ? t('welcomeHelpfulLinksCarousel') : undefined
-            }
+            aria-label={interactions.cards.length > 1 ? t('helpfulLinksCarousel') : undefined}
           >
             {interactions.cards.map((card) => (
               <article key={card.id} class="ailoom-interaction-card">
@@ -132,7 +130,7 @@ export function WelcomeInteractions({
                 {card.description && <p>{card.description}</p>}
                 <a href={card.linkUrl} target="_blank" rel="noopener noreferrer">
                   {card.linkLabel}
-                  <span class="ailoom-sr-only"> ({t('welcomeOpensInNewTab')})</span>
+                  <span class="ailoom-sr-only"> ({t('opensInNewTab')})</span>
                 </a>
               </article>
             ))}
@@ -140,7 +138,7 @@ export function WelcomeInteractions({
         </section>
       )}
       {interactions.quickReplies.length > 0 && (
-        <section class="ailoom-quick-replies" aria-label={t('welcomeSuggestedQuestions')}>
+        <section class="ailoom-quick-replies" aria-label={t('suggestedQuestions')}>
           {interactions.quickReplies.map((reply) => (
             <button
               key={reply.id}
@@ -180,7 +178,7 @@ export function WelcomeInteractions({
                     updateInvalidField(field.id, event.currentTarget);
                   }}
                 >
-                  <option value="">{t('welcomeChooseOption')}</option>
+                  <option value="">{t('chooseOption')}</option>
                   {field.options.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -222,7 +220,7 @@ export function WelcomeInteractions({
               )}
             </label>
           ))}
-          <p class="ailoom-interaction-disclosure">{t('welcomeFormDisclosure')}</p>
+          <p class="ailoom-interaction-disclosure">{t('formDisclosure')}</p>
           {formError !== null && (
             <p id="ailoom-interaction-error" role="alert" class="ailoom-error">
               {t(formError)}
@@ -233,7 +231,7 @@ export function WelcomeInteractions({
       )}
       {submitted && (
         <p class="ailoom-interaction-confirmation" role="status">
-          {t('welcomeFormSubmitted')}
+          {t('formSubmitted')}
         </p>
       )}
     </div>
