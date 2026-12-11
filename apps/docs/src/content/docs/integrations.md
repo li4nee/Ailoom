@@ -32,7 +32,7 @@ Choose a provider guide for its credential setup, access requirements, and a saf
 - [Freshdesk](/integrations/freshdesk/) — connect with an API key for beta contact-only delivery; no
   Freshdesk OAuth, ticket, or transcript delivery is available.
 
-The basic delivery path is the same for all three:
+The contact delivery path follows the same workflow:
 
 ```mermaid
 flowchart LR
