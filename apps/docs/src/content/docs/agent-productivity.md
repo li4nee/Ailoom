@@ -74,7 +74,7 @@ data: they remain workspace-scoped and are not copied into public conversation m
 sidebar.
 
 To fulfill a visitor's erasure request, a workspace owner or admin can open one of the visitor's
-conversations, choose **Erase contact** in the sidebar's **Privacy** section, and confirm. The
+conversations, choose **Erase visitor data** in the sidebar's **Privacy** section, and confirm. The
 [data-handling guide](/data-handling/#retention-and-deletion) describes which workspace records are
 removed and what remains in backups or external services.
 

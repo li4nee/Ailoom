@@ -89,7 +89,7 @@ uploaded files. Keep the worker running and check its logs to confirm the purge 
 Existing backups remain until the operator's backup lifecycle removes them.
 
 Workspace owners and admins can fulfill a contact erasure request from an associated conversation
-in the shared inbox: open the conversation, choose **Erase contact** in the sidebar's **Privacy**
+in the shared inbox: open the conversation, choose **Erase visitor data** in the sidebar's **Privacy**
 section, and confirm. The [agent guide's contact sidebar section](/agent-productivity/#customer-context)
 describes that workflow. Erasure deletes the contact profile and its workspace conversation
 history and messages, local CRM-link records, upload records and stored file objects, conversation
