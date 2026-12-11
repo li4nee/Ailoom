@@ -10,8 +10,11 @@ customer replies. Changes use version checks and are shared with other open inbo
 
 ## Assignments and priorities
 
-Use the inbox filters to narrow by status, assignee, priority, bot, or message text. The inbox puts
-handoffs first, then urgent and high-priority conversations, then the most recently active item.
+Use the inbox filters to narrow by status, assignee, priority, bot, message text, or attachment
+presence. The **Attachments** filter shows all conversations, only conversations with attachments,
+or only conversations without them. The selected filter stays in the URL and also limits the CSV
+export. The inbox puts handoffs first, then urgent and high-priority conversations, then the most
+recently active item.
 Open a conversation to assign it to a workspace member or release it back to the unassigned queue.
 Owners and admins can route conversations to workspace members. Agents can assign or release work
 they are permitted to handle. A stale concurrent update returns a conflict; reload the conversation

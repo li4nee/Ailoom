@@ -31,6 +31,7 @@ export const conversationInboxQuerySchema = pageQuerySchema.extend({
     .max(32)
     .regex(/^[a-z0-9][a-z0-9-]*$/)
     .optional(),
+  hasAttachments: z.enum(['true', 'false']).optional(),
   q: z.string().trim().min(1).max(500).optional(),
 });
 

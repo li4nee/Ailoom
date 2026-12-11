@@ -100,6 +100,7 @@ export class ConversationsController {
       ...(query.assignedTo === undefined ? {} : { assignedTo: query.assignedTo }),
       ...(query.priority === undefined ? {} : { priority: query.priority }),
       ...(query.tag === undefined ? {} : { tag: query.tag }),
+      ...(query.hasAttachments === undefined ? {} : { hasAttachments: query.hasAttachments }),
       ...(query.q === undefined ? {} : { q: query.q }),
       limit: 100,
     };

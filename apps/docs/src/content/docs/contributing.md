@@ -76,8 +76,7 @@ or production operations, these open tasks need deeper ownership:
   ([#67](https://github.com/li4nee/Ailoom/issues/67), [#119](https://github.com/li4nee/Ailoom/issues/119)).
 - Improve widget accessibility coverage and browser-stack isolation
   ([#65](https://github.com/li4nee/Ailoom/issues/65), [#66](https://github.com/li4nee/Ailoom/issues/66)).
-- Extend the inbox with an attachment filter ([#122](https://github.com/li4nee/Ailoom/issues/122)) and
-  complete test coverage for session revocation ([#115](https://github.com/li4nee/Ailoom/issues/115)).
+- Complete test coverage for session revocation ([#115](https://github.com/li4nee/Ailoom/issues/115)).
 
 AiLoom also needs a full signed SAML assertion browser test. The
 [release security review](https://github.com/li4nee/Ailoom/blob/main/docs/security-review-v0.2.0.md)

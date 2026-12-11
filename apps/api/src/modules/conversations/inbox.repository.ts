@@ -167,6 +167,15 @@ export class InboxQuery {
     if (filters.tag !== undefined) {
       query.andWhere('c.tags @> ARRAY[:tag]::text[]', { tag: filters.tag });
     }
+    if (filters.hasAttachments !== undefined) {
+      const hasAttachments = `EXISTS (
+        SELECT 1
+          FROM customer_uploads cu
+         WHERE cu.workspace_id = c.workspace_id
+           AND cu.conversation_id = c.id
+      )`;
+      query.andWhere(filters.hasAttachments === 'true' ? hasAttachments : `NOT ${hasAttachments}`);
+    }
     if (filters.assignedTo !== undefined) {
       if (filters.assignedTo === 'none') {
         query.andWhere('c.assignedUserId IS NULL');
