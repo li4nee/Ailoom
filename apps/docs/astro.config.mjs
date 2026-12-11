@@ -41,6 +41,7 @@ export default defineConfig({
                 { label: 'Pipedrive', link: '/integrations/pipedrive/' },
                 { label: 'Intercom', link: '/integrations/intercom/' },
                 { label: 'Zoho CRM', link: '/integrations/zoho/' },
+                { label: 'Zendesk', link: '/integrations/zendesk/' },
                 { label: 'Microsoft Dynamics 365', link: '/integrations/dynamics-365/' },
                 { label: 'Freshdesk', link: '/integrations/freshdesk/' },
               ],

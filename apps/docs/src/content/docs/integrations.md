@@ -31,6 +31,8 @@ Choose a provider guide for its credential setup, access requirements, and a saf
   OAuth when each customer connects their own workspace.
 - [Zoho CRM](/integrations/zoho/) — choose the API origin for the correct data center before OAuth
   or manual bearer-token setup.
+- [Zendesk](/integrations/zendesk/) — use OAuth for contact sync or manual credentials for the
+  optional private handoff-ticket and status-callback flow.
 - [Microsoft Dynamics 365](/integrations/dynamics-365/) — use delegated OAuth or a manually supplied
   bearer token for beta Dataverse contact delivery.
 - [Freshdesk](/integrations/freshdesk/) — connect with an API key for beta contact-only delivery; no
