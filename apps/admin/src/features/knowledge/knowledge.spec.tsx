@@ -24,6 +24,7 @@ import {
   type BotDto,
   type DocumentViewDto,
   type FreshnessItemDto,
+  type FreshnessQuery,
   type Role,
   type SourceDetailDto,
   type SourceDto,
@@ -523,13 +524,18 @@ describe('freshness report', () => {
     updatedAt: '2026-01-01T00:00:00.000Z',
   });
 
-  const makeItem = (id: string, title: string, botId = BOT_UUID_1): FreshnessItemDto => ({
+  const makeItem = (
+    id: string,
+    title: string,
+    botId = BOT_UUID_1,
+    status: FreshnessItemDto['status'] = 'active',
+  ): FreshnessItemDto => ({
     documentId: id,
     sourceId: SOURCE_UUID,
     botId,
     title,
     url: `https://docs.test/${id}`,
-    status: 'active',
+    status,
     lastCheckedAt: '2026-01-02T00:00:00.000Z',
     lastChangedAt: null,
     unreachableSince: null,
@@ -543,7 +549,11 @@ describe('freshness report', () => {
     });
 
     const { rerender, queryClient } = renderWithQuery(
-      <FreshnessReport workspaceId={WS} filters={{ days: 90 }} onChange={onChange} />,
+      <FreshnessReport
+        workspaceId={WS}
+        filters={{ days: 90, status: 'all' }}
+        onChange={onChange}
+      />,
     );
 
     const daysSelect = await screen.findByRole('combobox', {
@@ -554,11 +564,15 @@ describe('freshness report', () => {
     expect(screen.queryByRole('list')).toBeNull();
 
     await userEvent.selectOptions(daysSelect, '30');
-    expect(onChange).toHaveBeenLastCalledWith({ days: 30 });
+    expect(onChange).toHaveBeenLastCalledWith({ days: 30, status: 'all' });
 
     rerender(
       <QueryClientProvider client={queryClient}>
-        <FreshnessReport workspaceId={WS} filters={{ days: 30 }} onChange={onChange} />
+        <FreshnessReport
+          workspaceId={WS}
+          filters={{ days: 30, status: 'all' }}
+          onChange={onChange}
+        />
       </QueryClientProvider>,
     );
 
@@ -566,13 +580,13 @@ describe('freshness report', () => {
       await screen.findByRole('combobox', { name: strings.knowledge.freshness.bot }),
       BOT_UUID_2,
     );
-    expect(onChange).toHaveBeenLastCalledWith({ days: 30, botId: BOT_UUID_2 });
+    expect(onChange).toHaveBeenLastCalledWith({ days: 30, status: 'all', botId: BOT_UUID_2 });
 
     rerender(
       <QueryClientProvider client={queryClient}>
         <FreshnessReport
           workspaceId={WS}
-          filters={{ days: 30, botId: BOT_UUID_2 }}
+          filters={{ days: 30, status: 'all', botId: BOT_UUID_2 }}
           onChange={onChange}
         />
       </QueryClientProvider>,
@@ -581,7 +595,41 @@ describe('freshness report', () => {
       await screen.findByRole('combobox', { name: strings.knowledge.freshness.bot }),
       '',
     );
-    expect(onChange).toHaveBeenLastCalledWith({ days: 30 });
+    expect(onChange).toHaveBeenLastCalledWith({ days: 30, status: 'all' });
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <FreshnessReport
+          workspaceId={WS}
+          filters={{ days: 30, status: 'all' }}
+          onChange={onChange}
+        />
+      </QueryClientProvider>,
+    );
+
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: strings.knowledge.freshness.status }),
+      'removed',
+    );
+    expect(onChange).toHaveBeenLastCalledWith({ days: 30, status: 'removed' });
+  });
+
+  it('shows a filter-specific empty message when a status has no matches', async () => {
+    mockApi({
+      [botsPath]: [200, [makeBot(BOT_UUID_1, 'Support Bot')]],
+      [freshnessPath]: [200, { data: [], nextCursor: null }],
+    });
+
+    renderWithQuery(
+      <FreshnessReport
+        workspaceId={WS}
+        filters={{ days: 90, status: 'removed' }}
+        onChange={vi.fn()}
+      />,
+    );
+
+    expect(await screen.findByText(strings.knowledge.freshness.noMatches)).toBeInTheDocument();
+    expect(screen.queryByText(strings.knowledge.freshness.empty)).not.toBeInTheDocument();
   });
 
   it('paginates with cursor, disables button while fetching, and hides it at end of list', async () => {
@@ -616,7 +664,9 @@ describe('freshness report', () => {
       }),
     );
 
-    renderWithQuery(<FreshnessReport workspaceId={WS} filters={{ days: 90 }} onChange={vi.fn()} />);
+    renderWithQuery(
+      <FreshnessReport workspaceId={WS} filters={{ days: 90, status: 'all' }} onChange={vi.fn()} />,
+    );
 
     expect(await screen.findByText('Stale doc one')).toBeInTheDocument();
     expect(screen.queryByText(strings.knowledge.freshness.empty)).toBeNull();
@@ -645,8 +695,105 @@ describe('freshness report', () => {
       screen.queryByRole('button', { name: strings.knowledge.freshness.loadingMore }),
     ).toBeNull();
     expect(requestedUrls.filter((u) => u.includes('/knowledge/freshness'))).toEqual([
-      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90`,
-      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&cursor=next-cursor-1`,
+      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&status=all`,
+      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&status=all&cursor=next-cursor-1`,
+    ]);
+  });
+
+  it('starts a fresh first page when status changes after loading another page', async () => {
+    const firstPageItem = makeItem(
+      '44444444-4444-4444-8444-444444444451',
+      'All status page one',
+      BOT_UUID_1,
+      'unreachable',
+    );
+    const secondPageItem = makeItem(
+      '44444444-4444-4444-8444-444444444452',
+      'All status page two',
+      BOT_UUID_1,
+      'removed',
+    );
+    const staleItem = makeItem(
+      '44444444-4444-4444-8444-444444444453',
+      'Stale filter result',
+      BOT_UUID_1,
+      'active',
+    );
+    const requestedUrls: string[] = [];
+    let currentFilters: FreshnessQuery = { days: 90, status: 'all' };
+    const onChange = vi.fn((filters: FreshnessQuery) => {
+      currentFilters = filters;
+    });
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) => {
+        requestedUrls.push(url);
+        if (url.endsWith(`/bots`)) {
+          return Promise.resolve(
+            new Response(JSON.stringify([makeBot(BOT_UUID_1, 'Support Bot')]), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' },
+            }),
+          );
+        }
+
+        const requestUrl = new URL(url, 'http://localhost');
+        const status = requestUrl.searchParams.get('status');
+        if (status === 'stale') {
+          return Promise.resolve(
+            new Response(JSON.stringify({ data: [staleItem], nextCursor: null }), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' },
+            }),
+          );
+        }
+        if (requestUrl.searchParams.has('cursor')) {
+          return Promise.resolve(
+            new Response(JSON.stringify({ data: [secondPageItem], nextCursor: null }), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' },
+            }),
+          );
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ data: [firstPageItem], nextCursor: 'all-page-two' }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+        );
+      }),
+    );
+
+    const { rerender, queryClient } = renderWithQuery(
+      <FreshnessReport workspaceId={WS} filters={currentFilters} onChange={onChange} />,
+    );
+
+    expect(await screen.findByText('All status page one')).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: strings.knowledge.freshness.loadMore }),
+    );
+    expect(await screen.findByText('All status page two')).toBeInTheDocument();
+
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: strings.knowledge.freshness.status }),
+      'stale',
+    );
+    expect(onChange).toHaveBeenLastCalledWith({ days: 90, status: 'stale' });
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <FreshnessReport workspaceId={WS} filters={currentFilters} onChange={onChange} />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText('Stale filter result')).toBeInTheDocument();
+    expect(screen.queryByText('All status page one')).not.toBeInTheDocument();
+    expect(screen.queryByText('All status page two')).not.toBeInTheDocument();
+    expect(requestedUrls.filter((url) => url.includes('/knowledge/freshness'))).toEqual([
+      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&status=all`,
+      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&status=all&cursor=all-page-two`,
+      `/api/v1/workspaces/${WS}/knowledge/freshness?days=90&status=stale`,
     ]);
   });
 });
@@ -675,7 +822,11 @@ describe('freshness report retry', () => {
       },
     });
     renderWithQuery(
-      <FreshnessReport workspaceId={WS} filters={{ days: 30 }} onChange={() => undefined} />,
+      <FreshnessReport
+        workspaceId={WS}
+        filters={{ days: 30, status: 'all' }}
+        onChange={() => undefined}
+      />,
     );
 
     expect(await screen.findByRole('alert')).toHaveTextContent(strings.app.genericError);

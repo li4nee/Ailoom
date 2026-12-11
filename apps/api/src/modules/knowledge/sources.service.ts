@@ -353,6 +353,7 @@ export class SourcesService {
       workspaceId,
       ...(input.botId === undefined ? {} : { botId: input.botId }),
       days: input.days,
+      status: input.status,
       ...(input.cursor === undefined ? {} : { cursor: input.cursor }),
       limit: 50,
     });

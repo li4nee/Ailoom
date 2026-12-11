@@ -279,6 +279,7 @@ export {
   type UploadSourceFields,
 } from './knowledge.js';
 export {
+  FRESHNESS_FILTER_STATUSES,
   documentVersionSchema,
   freshnessItemSchema,
   freshnessQuerySchema,
@@ -287,6 +288,7 @@ export {
   type DocumentVersionDto,
   type FreshnessItemDto,
   type FreshnessQuery,
+  type FreshnessStatusFilter,
   type ManualDocumentContentRequest,
   type VersionDiffDto,
 } from './freshness.js';
