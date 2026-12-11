@@ -40,6 +40,7 @@ export default defineConfig({
                 { label: 'HubSpot', link: '/integrations/hubspot/' },
                 { label: 'Pipedrive', link: '/integrations/pipedrive/' },
                 { label: 'Intercom', link: '/integrations/intercom/' },
+                { label: 'Microsoft Dynamics 365', link: '/integrations/dynamics-365/' },
                 { label: 'Freshdesk', link: '/integrations/freshdesk/' },
               ],
             },

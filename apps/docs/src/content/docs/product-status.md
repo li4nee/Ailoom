@@ -58,8 +58,9 @@ for acceptance criteria and may change as contributors work on them.
 
 - Add safe saved-reply search that disables reorder while the result list is filtered
   ([#120](https://github.com/li4nee/Ailoom/issues/120)).
-- Finish provider setup guides and sandbox coverage for Salesforce, Dynamics, Zoho, Zendesk, and
-  Freshdesk ([#55](https://github.com/li4nee/Ailoom/issues/55)–[#58](https://github.com/li4nee/Ailoom/issues/58)).
+- Finish provider setup guides and sandbox coverage for Salesforce, Zoho, and Zendesk
+  ([#55](https://github.com/li4nee/Ailoom/issues/55), [#57](https://github.com/li4nee/Ailoom/issues/57),
+  [#58](https://github.com/li4nee/Ailoom/issues/58)).
 - Make browser test ports and Compose project names configurable to avoid collisions
   ([#66](https://github.com/li4nee/Ailoom/issues/66)).
 
