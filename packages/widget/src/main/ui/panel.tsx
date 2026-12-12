@@ -29,7 +29,7 @@ export interface PanelProps {
   onRate: (messageId: string, rating: 1 | -1) => void;
   onHandoff: () => void;
   onHandoffSubmit: (email?: string, followup?: boolean) => void;
-  onConversationRate: (score: number, comment?: string) => void;
+  onConversationRate: (score: number, comment?: string) => void | Promise<void>;
   onRatingDismiss: () => void;
   onRetry: () => void;
 }
@@ -114,10 +114,11 @@ export function Panel(props: PanelProps) {
     !state.emailPrompt &&
     dismissedOffer !== offer.messageId &&
     state.phase !== 'unavailable';
+  // Keep the prompt after a successful submit so its thank-you status can be read; the
+  // visitor dismisses it. Hiding it on submit left the rating with no confirmation.
   const showRating =
     state.status === 'closed' &&
     config.csatEnabled &&
-    !state.ratingSubmitted &&
     !state.ratingDismissed &&
     state.phase !== 'unavailable';
 
