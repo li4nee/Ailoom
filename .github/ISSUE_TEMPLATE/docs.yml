@@ -32,6 +32,12 @@ body:
       label: Suggested fix
       description: How should the documentation be corrected or improved?
 
+  - type: markdown
+    attributes:
+      value: |
+        ### Verification for the change
+        For documentation-only changes, run the docs build and check affected links. Add or update focused automated tests if the change also modifies code. Update other user-facing docs if they are affected, and report the checks you ran in the PR.
+
   - type: textarea
     id: additional
     attributes:
