@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.3.0](https://github.com/li4nee/Ailoom/compare/v0.2.1...v0.3.0) (2026-12-12)
+
+
+### Features
+
+* **inbox:** add date-specific business-hour exceptions ([#220](https://github.com/li4nee/Ailoom/issues/220)) ([05abbee](https://github.com/li4nee/Ailoom/commit/05abbeebb2d4ffa0e7b016ed78a7e259318fe9b2))
+* **inbox:** filter conversations by attachments ([#212](https://github.com/li4nee/Ailoom/issues/212)) ([9666da7](https://github.com/li4nee/Ailoom/commit/9666da7a7e0aa928585fff9bca9c51fac94013c5))
+* **knowledge:** filter freshness results by document status ([9acf845](https://github.com/li4nee/Ailoom/commit/9acf84545003d7b453f4b99fcc70781ccfd8eb7f)), closes [#169](https://github.com/li4nee/Ailoom/issues/169)
+* **notifications:** load older items in the notification center ([#181](https://github.com/li4nee/Ailoom/issues/181)) ([f5be07b](https://github.com/li4nee/Ailoom/commit/f5be07bbc880d22c53d0ac46b79c925d0680808e))
+* **saved-replies:** add manager search ([#207](https://github.com/li4nee/Ailoom/issues/207)) ([c446691](https://github.com/li4nee/Ailoom/commit/c4466915975d61c23d55661a6d74c051450e1a6d))
+
+
+### Bug Fixes
+
+* **inbox:** handle contact detail copy failures ([729c900](https://github.com/li4nee/Ailoom/commit/729c9007884731bffdadce5c46e7ff1be9c197e5))
+* **inbox:** handle contact detail copy failures ([2acf2be](https://github.com/li4nee/Ailoom/commit/2acf2be180f15a8a55ca9ffc7888a8383ebc438b))
+* **inbox:** validate the 4,000-character reply limit before sending ([#156](https://github.com/li4nee/Ailoom/issues/156)) ([0c9fcb9](https://github.com/li4nee/Ailoom/commit/0c9fcb9ad615706405e666cb9945b5a66b847670))
+* **integrations:** add Zoho CRM guide and correct OAuth setup ([635b30b](https://github.com/li4nee/Ailoom/commit/635b30b3a6e1670a3a0eb60fcfa4e9dbeef04eb5)), closes [#57](https://github.com/li4nee/Ailoom/issues/57)
+* **integrations:** show request errors from connection tests ([#187](https://github.com/li4nee/Ailoom/issues/187)) ([10988b3](https://github.com/li4nee/Ailoom/commit/10988b34204982eb5d65c054f118837f0ea27acb)), closes [#176](https://github.com/li4nee/Ailoom/issues/176)
+* **integrations:** show webhook replay failure feedback ([#182](https://github.com/li4nee/Ailoom/issues/182)) ([93a3261](https://github.com/li4nee/Ailoom/commit/93a3261d23e5475a1c2f3ac16332e04de72be02e))
+* **knowledge:** let admins retry a failed freshness report ([#189](https://github.com/li4nee/Ailoom/issues/189)) ([2a1b70b](https://github.com/li4nee/Ailoom/commit/2a1b70b678620b4b5f110f01507815938ad5e42e))
+* **notifications:** announce failed mark-all-read requests ([#186](https://github.com/li4nee/Ailoom/issues/186)) ([86bae8c](https://github.com/li4nee/Ailoom/commit/86bae8c9b1e62b8df2312c81b6735785fc7c8ffb))
+* **procedures:** show errors when toggling procedure availability ([#188](https://github.com/li4nee/Ailoom/issues/188)) ([1251acc](https://github.com/li4nee/Ailoom/commit/1251acc903ee1d9cd3f285b816f36d25632afc7c)), closes [#177](https://github.com/li4nee/Ailoom/issues/177)
+* **uploads:** schedule expired attachment cleanup ([#208](https://github.com/li4nee/Ailoom/issues/208)) ([17afc8e](https://github.com/li4nee/Ailoom/commit/17afc8e4e3960491f632ed9cc5475ee0ccc445cd))
+
 ## [0.2.1](https://github.com/li4nee/Ailoom/compare/v0.2.0...v0.2.1) (2026-12-11)
 
 ### Features
