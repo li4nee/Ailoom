@@ -17,6 +17,8 @@ import { AgentOperationsService } from './agent-operations.service';
 import { AgentReplyEmailProcessor } from './agent-reply-email.processor';
 import { ContactDataErasureController } from './contact-data-erasure.controller';
 import { ContactDataErasureService } from './contact-data-erasure.service';
+import { ContactDataExportController } from './contact-data-export.controller';
+import { ContactDataExportService } from './contact-data-export.service';
 import { ContactsRepository } from './contacts.repository';
 import { ConversationAutoCloseProcessor } from './conversation-auto-close.processor';
 import { ConversationAutoCloseSchedule } from './conversation-auto-close.schedule';
@@ -49,6 +51,7 @@ import { VisitorPresence } from './visitor-presence';
     InternalNotesController,
     ConversationTagsController,
     ContactDataErasureController,
+    ContactDataExportController,
   ],
   providers: [
     AgentActionsService,
@@ -67,6 +70,7 @@ import { VisitorPresence } from './visitor-presence';
     MessagesRepository,
     ContactsRepository,
     ContactDataErasureService,
+    ContactDataExportService,
     InboxQuery,
     InternalNotesRepository,
     InternalNotesService,

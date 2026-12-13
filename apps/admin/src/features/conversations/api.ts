@@ -133,6 +133,10 @@ export function useSetVisitorBlock(workspaceId: string, conversationId: string) 
   });
 }
 
+export function contactExportUrl(workspaceId: string, contactId: string): string {
+  return `/api/v1/workspaces/${workspaceId}/contacts/${contactId}/export`;
+}
+
 export function useDeleteContactData(workspaceId: string, contactId: string) {
   const client = useQueryClient();
   return useMutation({
