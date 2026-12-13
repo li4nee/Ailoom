@@ -76,6 +76,8 @@ const DESCRIPTIONS: Record<ConfigEnvKey, string> = {
     'Hard-delete closed or AI-owned conversations with no message in this many days; human handoffs are kept. `0` disables deletion.',
   RETENTION_TRACES_DAYS: 'Delete generation traces older than this.',
   RETENTION_SESSIONS_DAYS: 'Delete revoked sessions older than this.',
+  RETENTION_EVAL_RUNS_DAYS:
+    'Delete expired evaluation runs older than this (default `180`; `0` disables). Preserves active, latest, baseline, and gate runs.',
 };
 
 const REQUIRED: ReadonlySet<ConfigEnvKey> = new Set([

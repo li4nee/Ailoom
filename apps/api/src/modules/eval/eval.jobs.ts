@@ -23,5 +23,17 @@ export const EVAL_CASE_JOB = defineJob({
   expireInSec: 10 * 60,
 });
 
+/** Hard-deletes expired evaluation runs while preserving active, latest, baseline, and gate evidence. */
+export const EVAL_RUN_RETENTION_JOB = defineJob({
+  name: 'eval.retention',
+  schema: z.object({
+    olderThanDays: z.number().int().nonnegative(),
+  }),
+  retryLimit: 3,
+  retryBackoff: true,
+  concurrency: 1,
+});
+
 export type EvalRunPayload = z.infer<typeof runPayload>;
 export type EvalCasePayload = z.infer<typeof EVAL_CASE_JOB.schema>;
+export type EvalRunRetentionPayload = z.infer<typeof EVAL_RUN_RETENTION_JOB.schema>;

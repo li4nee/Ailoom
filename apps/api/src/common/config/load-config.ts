@@ -153,6 +153,7 @@ function buildConfig(env: ParsedEnv, version: string): AppConfig {
       conversationsDays: env.RETENTION_CONVERSATIONS_DAYS,
       tracesDays: env.RETENTION_TRACES_DAYS,
       sessionsDays: env.RETENTION_SESSIONS_DAYS,
+      evalRunsDays: env.RETENTION_EVAL_RUNS_DAYS,
     },
     crmOAuthClients: env.CRM_OAUTH_CLIENTS,
   };
