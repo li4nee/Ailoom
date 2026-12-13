@@ -40,5 +40,16 @@
   "privacy": "गोपनीयता",
   "connecting": "कनेक्ट हो रहा है…",
   "agentJoined": "टीम का एक सदस्य बातचीत में शामिल हुआ है।",
-  "poweredBy": "Ailoom द्वारा संचालित"
+  "poweredBy": "Ailoom द्वारा संचालित",
+  "helpfulLinks": "उपयोगी लिंक",
+  "previousLinks": "पिछले लिंक",
+  "nextLinks": "अगले लिंक",
+  "helpfulLinksCarousel": "उपयोगी लिंक का कैरोसेल",
+  "opensInNewTab": "नए टैब में खुलता है",
+  "suggestedQuestions": "सुझाए गए सवाल",
+  "chooseOption": "एक विकल्प चुनें",
+  "formRequiredError": "कृपया हर ज़रूरी फ़ील्ड में मान्य जवाब भरें।",
+  "formLengthError": "भेजने से पहले अपने जवाब छोटे करें।",
+  "formDisclosure": "आपके जवाब इस बातचीत में जोड़े जाते हैं और सहायता टीम तथा कॉन्फ़िगर किए गए AI द्वारा प्रोसेस किए जाते हैं। पासवर्ड या भुगतान की जानकारी न दें।",
+  "formSubmitted": "आपकी जानकारी बातचीत में जोड़ दी गई है।"
 }
