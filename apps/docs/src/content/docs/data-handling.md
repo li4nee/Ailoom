@@ -88,14 +88,32 @@ Deleting a workspace queues a background purge of that workspace's database reco
 uploaded files. Keep the worker running and check its logs to confirm the purge completed.
 Existing backups remain until the operator's backup lifecycle removes them.
 
-Workspace owners and admins can fulfill a contact erasure request from an associated conversation
-in the shared inbox: open the conversation, choose **Erase visitor data** in the sidebar's **Privacy**
-section, and confirm. The [agent guide's contact sidebar section](/agent-productivity/#customer-context)
-describes that workflow. Erasure deletes the contact profile and its workspace conversation
-history and messages, local CRM-link records, upload records and stored file objects, conversation
-traces, tool invocations, and related integration events and webhook deliveries. Other contacts
-are unaffected. AiLoom keeps an audit event with the erased contact ID and counts of its conversations
-and uploads.
+Workspace owners and admins can export or erase a contact's data from an associated conversation
+in the shared inbox: open the conversation, and use **Export visitor data** or **Erase visitor
+data** in the sidebar's **Privacy** section.
+
+**Contact data export** (`GET /v1/workspaces/:workspaceId/contacts/:contactId/export`) returns a
+non-cacheable (`Cache-Control: private, no-store`), versioned JSON archive (`schemaVersion: "1.0"`)
+containing:
+
+- The contact's profile, verified identity metadata, and custom attributes.
+- All linked conversations, messages, and internal notes within that workspace.
+- An `attachments` manifest with metadata (`filename`, `mimeType`, `sizeBytes`, `sha256`), inline
+  Base64 content for files up to 512 KiB (within a 5 MiB total inline budget), and authenticated,
+  15-minute expiring download paths (`GET .../export/attachments/:uploadId`) for larger files. No
+  public object URL or persistent archive copy is created.
+- `excludedRecordTypes`: operational and secret tables (`generation_traces`, `tool_invocations`,
+  `integration_events`, `webhook_deliveries`, `workspace_secrets`, `provider_credentials`, and
+  `visitor_ip_hash`) are intentionally excluded.
+
+AiLoom records a `contact.data_exported` audit event with aggregate record counts only (no message
+text, attributes, or file names). This is an operator export tool; it does not by itself satisfy
+legal or regulatory obligations.
+
+**Contact data erasure** removes the contact profile and its workspace conversation history and
+messages, local CRM-link records, upload records and stored file objects, conversation traces, tool
+invocations, and related integration events and webhook deliveries. Other contacts are unaffected.
+AiLoom keeps an audit event with the erased contact ID and counts of its conversations and uploads.
 
 Erasure does not remove backups, host logs, or copies already sent to external CRM, webhook, email,
 or model providers. Operators must handle those copies using their backup and provider retention

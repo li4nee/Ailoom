@@ -57,6 +57,16 @@ describe('ContactSidebar privacy controls', () => {
     return screen.findByRole('dialog', { name: strings.conversations.detail.eraseContact });
   }
 
+  it('lets an administrator export visitor data via the workspace-scoped download link', () => {
+    renderAsAdmin();
+
+    const exportLink = screen.getByRole('link', {
+      name: strings.conversations.detail.exportContact,
+    });
+    expect(exportLink).toHaveAttribute('href', '/api/v1/workspaces/ws/contacts/ct1/export');
+    expect(exportLink).toHaveAttribute('download');
+  });
+
   it('lets an administrator confirm erasure in a dialog and returns to the inbox', async () => {
     const confirm = vi.spyOn(window, 'confirm');
     const calls = mockApi({ [route]: [204] });
