@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Bot, Cpu, KeyRound } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { FormAlert } from '@/components/form-alert';
 import { hasRole, useWorkspaceRole } from '@/components/role-gate';
@@ -18,6 +18,7 @@ export function BotsList({ workspaceId }: { workspaceId: string }) {
   const isAdmin = hasRole(useWorkspaceRole(), 'admin');
   const bots = useBots(workspaceId);
   const [query, setQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   if (bots.isError) return <FormAlert message={errorMessage(bots.error)} />;
   if (bots.isPending) return <Skeleton className="h-32 w-full" />;
@@ -65,6 +66,7 @@ export function BotsList({ workspaceId }: { workspaceId: string }) {
           <div className="max-w-sm space-y-2">
             <Label htmlFor="bots-search">{strings.bots.search}</Label>
             <Input
+              ref={searchInputRef}
               id="bots-search"
               type="search"
               value={query}
@@ -84,6 +86,7 @@ export function BotsList({ workspaceId }: { workspaceId: string }) {
                 variant="outline"
                 onClick={() => {
                   setQuery('');
+                  searchInputRef.current?.focus();
                 }}
               >
                 {strings.bots.clearSearch}

@@ -726,17 +726,30 @@ describe('BotsList', () => {
     expect(calls.filter((call) => call.url.includes('/bots'))).toHaveLength(1);
   });
 
-  it('says when nothing matches and clears the search', async () => {
-    mockApi({ [listRoute]: [200, [named('b1', 'Support'), named('b2', 'Sales')]] });
+  it('says when nothing matches and restores focus when clearing the search', async () => {
+    const calls = mockApi({
+      [listRoute]: [200, [named('b1', 'Support'), named('b2', 'Sales')]],
+    });
     renderWithQuery(asRole(ADMIN, <BotsList workspaceId={WS} />));
 
-    await userEvent.type(await screen.findByLabelText(strings.bots.search), 'billing');
+    const search = await screen.findByLabelText(strings.bots.search);
+    await userEvent.type(search, 'billing');
     expect(screen.getByRole('status')).toHaveTextContent(strings.bots.noSearchMatches);
     expect(screen.queryByText(strings.bots.empty)).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: strings.bots.clearSearch }));
-    expect(screen.getByLabelText(strings.bots.search)).toHaveValue('');
+    expect(search).toHaveValue('');
+    expect(search).toHaveFocus();
     expect(botNames()).toEqual(['Support', 'Sales']);
+
+    await userEvent.type(search, 'missing');
+    const clearButton = screen.getByRole('button', { name: strings.bots.clearSearch });
+    clearButton.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(search).toHaveValue('');
+    expect(search).toHaveFocus();
+    expect(botNames()).toEqual(['Support', 'Sales']);
+    expect(calls.filter((call) => call.url.includes('/bots'))).toHaveLength(1);
   });
 
   it('keeps the empty-workspace onboarding without a search field', async () => {
