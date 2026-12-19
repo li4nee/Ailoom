@@ -568,6 +568,13 @@ describe('BotInstall', () => {
     expect(await screen.findByText(strings.bots.copied)).toBeInTheDocument();
     expect(writeText).toHaveBeenLastCalledWith(expectedDe);
 
+    await userEvent.selectOptions(localeSelect, 'ja');
+    expect(snippetEl.textContent).toContain('data-locale="ja"');
+    await userEvent.click(screen.getByRole('button', { name: strings.bots.copy }));
+    expect(writeText).toHaveBeenLastCalledWith(
+      buildEmbedSnippet(window.location.origin, BOT.publicKey, { locale: 'ja' }),
+    );
+
     await userEvent.selectOptions(localeSelect, '');
     const expectedAuto = buildEmbedSnippet(window.location.origin, BOT.publicKey);
     expect(snippetEl.textContent).toBe(expectedAuto);
