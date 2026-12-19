@@ -14,13 +14,13 @@ the visitor first opens it.
 
 ## Attributes
 
-| Attribute       | Values                             | Meaning                                                                                                            |
-| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `data-key`      | public key                         | Required; identifies the bot                                                                                       |
-| `data-position` | `right` (default), `left`          | Launcher and panel side                                                                                            |
-| `data-open`     | `true`                             | Open as soon as the page loads                                                                                     |
+| Attribute       | Values                                   | Meaning                                                                                                            |
+| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `data-key`      | public key                               | Required; identifies the bot                                                                                       |
+| `data-position` | `right` (default), `left`                | Launcher and panel side                                                                                            |
+| `data-open`     | `true`                                   | Open as soon as the page loads                                                                                     |
 | `data-locale`   | `en`, `es`, `fr`, `de`, `pt`, `hi`, `ja` | Force UI language; regional tags such as `pt-BR` match the base language. Otherwise uses the browser, then English |
-| `async`         | —                                  | Recommended so the host page is not blocked                                                                        |
+| `async`         | —                                        | Recommended so the host page is not blocked                                                                        |
 
 ## JavaScript API
 
