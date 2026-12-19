@@ -7,6 +7,7 @@ import es from './es.json';
 import fr from './fr.json';
 import hi from './hi.json';
 import { availableLocales, DEFAULT_LOCALE, loadLocale, pickLocale, t } from './index';
+import ja from './ja.json';
 import pt from './pt.json';
 
 afterEach(() => {
@@ -26,6 +27,11 @@ describe('pickLocale', () => {
     expect(pickLocale('es-MX', ['fr-FR'], availableLocales())).toBe('es');
   });
 
+  it('selects Japanese from the embed attribute or browser region', () => {
+    expect(pickLocale('ja', ['en'], availableLocales())).toBe('ja');
+    expect(pickLocale(null, ['ja-JP'], availableLocales())).toBe('ja');
+  });
+
   it('falls back to English for an unknown language', () => {
     expect(pickLocale('ja', ['ja-JP'], ['en', 'de'])).toBe(DEFAULT_LOCALE);
   });
@@ -33,7 +39,7 @@ describe('pickLocale', () => {
 
 describe('loadLocale and t', () => {
   it('ships a complete message file for every supported locale', () => {
-    const files = { en, es, fr, de, pt, hi };
+    const files = { en, es, fr, de, pt, hi, ja };
     const englishKeys = Object.keys(en).sort();
     const variables = (message: string) =>
       [...message.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
