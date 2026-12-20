@@ -591,4 +591,28 @@ describe('OAuthFlowService', () => {
       expect(completion.workspaceId).toBe(pending.workspaceId);
     },
   );
+
+  it('rejects Freshdesk OAuth start even when CRM_OAUTH_CLIENTS has an entry', async () => {
+    const service = new OAuthFlowService(
+      { query: vi.fn() } as never,
+      loadConfig({
+        ...validEnv,
+        CRM_OAUTH_CLIENTS: JSON.stringify({
+          freshdesk: { clientId: 'fd-client', clientSecret: 'fd-secret' },
+        }),
+      }),
+      vi.fn() as never,
+    );
+
+    await expect(
+      service.start({
+        workspaceId: 'ws-1',
+        actorUserId: 'user-1',
+        provider: 'freshdesk',
+        name: 'Freshdesk Support',
+        baseUrl: 'https://acme.freshdesk.com',
+        returnUrl: 'https://support.example.com/w/workspace/settings/integrations',
+      }),
+    ).rejects.toThrow('OAuth is not configured for freshdesk.');
+  });
 });
