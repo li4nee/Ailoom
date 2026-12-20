@@ -5,6 +5,11 @@ import { readFileSync } from 'node:fs';
 import { type APIResponse, request } from '@playwright/test';
 
 import { applyApiSession, expect, test } from '../fixtures';
+import {
+  buildSignedSamlResponse,
+  createTestIdpKeys,
+  extractAuthnRequestId,
+} from '../fixtures/saml-test-idp';
 import { BASE_URL } from '../stack';
 
 const API = '/api/v1';
@@ -165,6 +170,249 @@ test('account enables MFA, completes an MFA login, and disables MFA', async ({
     await mfaSection.getByRole('button', { name: 'Disable MFA' }).click();
     await expect(page).toHaveURL(/\/login/);
     await json(await api.post(`${API}/auth/login`, { data: OWNER }));
+  } finally {
+    await api.dispose();
+  }
+});
+
+function samlPostFormHtml(callbackUrl: string, samlResponse: string, relayState: string): string {
+  const esc = (value: string) =>
+    value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  return `<!doctype html>
+<html>
+  <body>
+    <form id="saml-post" method="POST" action="${esc(callbackUrl)}">
+      <input type="hidden" name="SAMLResponse" value="${esc(samlResponse)}" />
+      <input type="hidden" name="RelayState" value="${esc(relayState)}" />
+      <button type="submit">Continue</button>
+    </form>
+  </body>
+</html>`;
+}
+
+test('signed SAML callback completes login with mapped role and rejects invalid assertions', async ({
+  browser,
+  adminApi,
+}) => {
+  const idpKeys = createTestIdpKeys();
+  const idpIssuer = 'https://idp.example.test/entity';
+  const api = await request.newContext({
+    baseURL: BASE_URL,
+    storageState: await adminApi.storageState(),
+    extraHTTPHeaders: { Origin: BASE_URL, 'X-Requested-With': 'fetch' },
+  });
+  try {
+    const workspace = await json<{ id: string; slug: string }>(
+      await api.post(`${API}/workspaces`, { data: { name: 'SAML Signed Callback E2E' } }),
+    );
+    const adminPage = await browser.newPage();
+    try {
+      await applyApiSession(adminPage, api);
+      await adminPage.goto(`/w/${workspace.id}/settings/enterprise-auth`);
+      await adminPage.getByLabel('SSO configuration JSON').fill(
+        JSON.stringify({
+          provider: 'saml',
+          enabled: true,
+          idpIssuer,
+          entryPoint: 'https://idp.example.test/sso',
+          idpCertificate: idpKeys.certificatePem,
+          roleClaim: 'groups',
+          allowedDomains: ['acme.test'],
+          roleMapping: { 'support-agent': 'agent' },
+          emailAttribute: 'email',
+          nameAttribute: 'name',
+        }),
+      );
+      await adminPage.getByRole('button', { name: 'Save SSO configuration' }).click();
+      await expect(adminPage.getByText('SSO configuration saved.')).toBeVisible();
+    } finally {
+      await adminPage.close();
+    }
+
+    const origin = new URL(BASE_URL).origin;
+    const entityId = `${origin}${API}/sso/${encodeURIComponent(workspace.slug)}/saml/metadata`;
+    const callbackUrl = `${origin}${API}/sso/${encodeURIComponent(workspace.slug)}/saml/callback`;
+    const loginUrl = `${BASE_URL}${API}/sso/${encodeURIComponent(workspace.slug)}/login`;
+
+    const submitCallback = async (
+      buildResponse: (inResponseTo: string) => string,
+    ): Promise<{
+      pageUrl: string;
+      meStatus: number;
+      meBody: {
+        user?: { email?: string; name?: string };
+        workspaces?: { id: string; role: string }[];
+      } | null;
+      lastPayload: { samlResponse: string; relayState: string };
+    }> => {
+      const ctx = await browser.newContext({ baseURL: BASE_URL });
+      const ssoPage = await ctx.newPage();
+      let lastPayload = { samlResponse: '', relayState: '' };
+      try {
+        await ssoPage.route(loginUrl, async (route) => {
+          const response = await route.fetch({ maxRedirects: 0 });
+          expect(response.status()).toBe(302);
+          const location = response.headers()['location'] ?? '';
+          const providerUrl = new URL(location);
+          const samlRequest = providerUrl.searchParams.get('SAMLRequest') ?? '';
+          const relayState = providerUrl.searchParams.get('RelayState') ?? '';
+          const inResponseTo = extractAuthnRequestId(samlRequest);
+          const samlResponse = buildResponse(inResponseTo);
+          lastPayload = { samlResponse, relayState };
+          await route.fulfill({
+            status: 200,
+            contentType: 'text/html',
+            body: samlPostFormHtml(callbackUrl, samlResponse, relayState),
+          });
+        });
+        await ssoPage.goto(loginUrl);
+        await ssoPage.getByRole('button', { name: 'Continue' }).click();
+        await ssoPage.waitForURL(
+          (url) => url.origin === origin && !url.pathname.includes('/saml/callback'),
+        );
+        const meResponse = await ssoPage.request.get(`${API}/auth/me`);
+        const meBody = meResponse.ok()
+          ? ((await meResponse.json()) as {
+              user?: { email?: string; name?: string };
+              workspaces?: { id: string; role: string }[];
+            })
+          : null;
+        return {
+          pageUrl: ssoPage.url(),
+          meStatus: meResponse.status(),
+          meBody,
+          lastPayload,
+        };
+      } finally {
+        await ctx.close();
+      }
+    };
+
+    const invalidCases: { name: string; build: (inResponseTo: string) => string }[] = [
+      {
+        name: 'invalid signature',
+        build: (inResponseTo) =>
+          buildSignedSamlResponse({
+            keys: idpKeys,
+            idpIssuer,
+            audience: entityId,
+            recipient: callbackUrl,
+            inResponseTo,
+            email: 'saml-agent@acme.test',
+            name: 'SAML Agent',
+            roles: ['support-agent'],
+            tamperEmailAfterSign: true,
+          }),
+      },
+      {
+        name: 'wrong audience',
+        build: (inResponseTo) =>
+          buildSignedSamlResponse({
+            keys: idpKeys,
+            idpIssuer,
+            audience: 'https://wrong-sp.invalid/saml/metadata',
+            recipient: callbackUrl,
+            inResponseTo,
+            email: 'saml-agent@acme.test',
+            name: 'SAML Agent',
+            roles: ['support-agent'],
+          }),
+      },
+      {
+        name: 'wrong recipient',
+        build: (inResponseTo) =>
+          buildSignedSamlResponse({
+            keys: idpKeys,
+            idpIssuer,
+            audience: entityId,
+            recipient: `${origin}${API}/sso/wrong-slug/saml/callback`,
+            inResponseTo,
+            email: 'saml-agent@acme.test',
+            name: 'SAML Agent',
+            roles: ['support-agent'],
+          }),
+      },
+      {
+        name: 'expired assertion',
+        build: (inResponseTo) =>
+          buildSignedSamlResponse({
+            keys: idpKeys,
+            idpIssuer,
+            audience: entityId,
+            recipient: callbackUrl,
+            inResponseTo,
+            email: 'saml-agent@acme.test',
+            name: 'SAML Agent',
+            roles: ['support-agent'],
+            expiresInMs: -120_000,
+            notBeforeOffsetMs: -300_000,
+          }),
+      },
+      {
+        name: 'mismatched request ID',
+        build: () =>
+          buildSignedSamlResponse({
+            keys: idpKeys,
+            idpIssuer,
+            audience: entityId,
+            recipient: callbackUrl,
+            inResponseTo: '_mismatched_request_id',
+            email: 'saml-agent@acme.test',
+            name: 'SAML Agent',
+            roles: ['support-agent'],
+          }),
+      },
+    ];
+
+    for (const testCase of invalidCases) {
+      const outcome = await submitCallback(testCase.build);
+      expect(outcome.pageUrl, `${testCase.name} should redirect with sso_failed`).toContain(
+        'auth_error=sso_failed',
+      );
+      expect(outcome.meStatus, `${testCase.name} must not create a session`).toBe(401);
+    }
+
+    const validOutcome = await submitCallback((inResponseTo) =>
+      buildSignedSamlResponse({
+        keys: idpKeys,
+        idpIssuer,
+        audience: entityId,
+        recipient: callbackUrl,
+        inResponseTo,
+        email: 'saml-agent@acme.test',
+        name: 'SAML Agent',
+        roles: ['support-agent'],
+      }),
+    );
+    expect(validOutcome.pageUrl).toMatch(/\/w\//);
+    expect(validOutcome.meStatus).toBe(200);
+    expect(validOutcome.meBody?.user?.email).toBe('saml-agent@acme.test');
+    expect(validOutcome.meBody?.user?.name).toBe('SAML Agent');
+    expect(validOutcome.meBody?.workspaces).toContainEqual(
+      expect.objectContaining({ id: workspace.id, role: 'agent' }),
+    );
+
+    // Replay the exact same signed SAMLResponse and RelayState in a fresh unauthenticated context
+    const replayCtx = await browser.newContext({ baseURL: BASE_URL });
+    const replayPage = await replayCtx.newPage();
+    try {
+      await replayPage.setContent(
+        samlPostFormHtml(
+          callbackUrl,
+          validOutcome.lastPayload.samlResponse,
+          validOutcome.lastPayload.relayState,
+        ),
+      );
+      await replayPage.getByRole('button', { name: 'Continue' }).click();
+      await replayPage.waitForURL(
+        (url) => url.origin === origin && !url.pathname.includes('/saml/callback'),
+      );
+      expect(replayPage.url()).toContain('auth_error=sso_failed');
+      const replayMe = await replayPage.request.get(`${API}/auth/me`);
+      expect(replayMe.status()).toBe(401);
+    } finally {
+      await replayCtx.close();
+    }
   } finally {
     await api.dispose();
   }
