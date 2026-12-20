@@ -26,6 +26,8 @@ Choose a provider guide for its credential setup, access requirements, and a saf
 
 - [HubSpot](/integrations/hubspot/) — use a service key for a private connection to your own portal,
   or configure OAuth for a reusable integration.
+- [Salesforce](/integrations/salesforce/) — connect with OAuth or a manually supplied bearer token
+  for beta Contact synchronization.
 - [Pipedrive](/integrations/pipedrive/) — connect with a personal API token, or configure OAuth.
 - [Intercom](/integrations/intercom/) — use a private app token for your own workspace, or configure
   OAuth when each customer connects their own workspace.
