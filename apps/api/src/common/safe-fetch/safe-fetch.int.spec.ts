@@ -46,6 +46,7 @@ const testConfig = {
   uploadScanner: { host: null, port: 3310, timeoutMs: 30_000 },
   customerUploadMaxMb: 10,
   maxUploadMb: 20,
+  pdfOcr: { enabled: false, maxPages: 20, maxFileMb: 10, timeoutMs: 10_000 },
   crawl: { maxPages: 500, respectRobots: true, userAgent: 'TestCrawler/1.0' },
   providerUrls: { allowPrivate: false, allowlist: [] as string[], denylist: [] as string[] },
   localEmbeddings: true,

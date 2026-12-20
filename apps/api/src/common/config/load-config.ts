@@ -130,6 +130,12 @@ function buildConfig(env: ParsedEnv, version: string): AppConfig {
     },
     customerUploadMaxMb: env.CUSTOMER_UPLOAD_MAX_MB,
     maxUploadMb: env.MAX_UPLOAD_MB,
+    pdfOcr: {
+      enabled: env.PDF_OCR_ENABLED,
+      maxPages: env.PDF_OCR_MAX_PAGES,
+      maxFileMb: env.PDF_OCR_MAX_FILE_MB,
+      timeoutMs: env.PDF_OCR_TIMEOUT_MS,
+    },
     crawl: {
       maxPages: env.CRAWL_MAX_PAGES,
       respectRobots: env.CRAWL_RESPECT_ROBOTS,

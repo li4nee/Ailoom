@@ -4,7 +4,12 @@
 export type ExtractionWarning = 'js_rendered_suspected' | 'low_text_content' | 'truncated';
 
 export type ExtractErrorCode =
-  'pdf_no_text_layer' | 'pdf_encrypted' | 'unsupported_content' | 'empty_content';
+  | 'pdf_no_text_layer'
+  | 'pdf_encrypted'
+  | 'unsupported_content'
+  | 'empty_content'
+  | 'too_large'
+  | 'timeout';
 
 /** A file we cannot read at all: the source fails instead of indexing garbage. */
 export class ExtractError extends Error {

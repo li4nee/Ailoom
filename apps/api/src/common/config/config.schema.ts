@@ -80,6 +80,7 @@ export interface AppConfig {
   uploadScanner: { host: string | null; port: number; timeoutMs: number };
   customerUploadMaxMb: number;
   maxUploadMb: number;
+  pdfOcr: { enabled: boolean; maxPages: number; maxFileMb: number; timeoutMs: number };
   crawl: { maxPages: number; respectRobots: boolean; userAgent: string };
   providerUrls: { allowPrivate: boolean; allowlist: string[]; denylist: string[] };
   localEmbeddings: boolean;
@@ -135,6 +136,10 @@ export const CONFIG_ENV_KEYS = [
   'UPLOAD_SCANNER_TIMEOUT_MS',
   'CUSTOMER_UPLOAD_MAX_MB',
   'MAX_UPLOAD_MB',
+  'PDF_OCR_ENABLED',
+  'PDF_OCR_MAX_PAGES',
+  'PDF_OCR_MAX_FILE_MB',
+  'PDF_OCR_TIMEOUT_MS',
   'CRAWL_MAX_PAGES',
   'CRAWL_RESPECT_ROBOTS',
   'CRAWL_USER_AGENT',
@@ -426,6 +431,10 @@ export const envSchema = z
     UPLOAD_SCANNER_TIMEOUT_MS: withDefault('30000', integer(1000, 120000)),
     CUSTOMER_UPLOAD_MAX_MB: withDefault('10', integer(1, 20)),
     MAX_UPLOAD_MB: withDefault('20', integer(1, 1024)),
+    PDF_OCR_ENABLED: withDefault('false', bool),
+    PDF_OCR_MAX_PAGES: withDefault('20', integer(1, 500)),
+    PDF_OCR_MAX_FILE_MB: withDefault('10', integer(1, 100)),
+    PDF_OCR_TIMEOUT_MS: withDefault('10000', integer(1000, 120000)),
     CRAWL_MAX_PAGES: withDefault('500', integer(1)),
     CRAWL_RESPECT_ROBOTS: withDefault('true', bool),
     CRAWL_USER_AGENT: optional(userAgent),

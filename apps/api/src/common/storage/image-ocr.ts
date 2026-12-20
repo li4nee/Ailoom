@@ -6,7 +6,7 @@ import { Injectable } from '@nestjs/common';
 export const IMAGE_TEXT_EXTRACTOR = Symbol('IMAGE_TEXT_EXTRACTOR');
 
 export interface ImageTextExtractor {
-  extract(bytes: Buffer): Promise<string | null>;
+  extract(bytes: Buffer, opts?: { timeoutMs?: number }): Promise<string | null>;
 }
 
 const OCR_TIMEOUT_MS = 10_000;
@@ -15,7 +15,8 @@ const OCR_OUTPUT_LIMIT = 16_000;
 /** Runs local Tesseract in bounded stdin/stdout mode; file bytes never touch a temp directory. */
 @Injectable()
 export class TesseractOcr implements ImageTextExtractor {
-  async extract(bytes: Buffer): Promise<string | null> {
+  async extract(bytes: Buffer, opts?: { timeoutMs?: number }): Promise<string | null> {
+    const timeoutMs = opts?.timeoutMs ?? OCR_TIMEOUT_MS;
     return new Promise<string | null>((resolve, reject) => {
       let settled = false;
       const output: Buffer[] = [];
@@ -31,7 +32,7 @@ export class TesseractOcr implements ImageTextExtractor {
       const timer = setTimeout(() => {
         child.kill('SIGKILL');
         finish(new Error('Image OCR timed out.'));
-      }, OCR_TIMEOUT_MS);
+      }, timeoutMs);
       timer.unref();
       try {
         child = spawn('tesseract', ['stdin', 'stdout', '-l', 'eng', '--psm', '6'], {
