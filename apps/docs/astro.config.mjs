@@ -38,6 +38,7 @@ export default defineConfig({
               items: [
                 { label: 'Overview', link: '/integrations/' },
                 { label: 'HubSpot', link: '/integrations/hubspot/' },
+                { label: 'Salesforce', link: '/integrations/salesforce/' },
                 { label: 'Pipedrive', link: '/integrations/pipedrive/' },
                 { label: 'Intercom', link: '/integrations/intercom/' },
                 { label: 'Zoho CRM', link: '/integrations/zoho/' },
