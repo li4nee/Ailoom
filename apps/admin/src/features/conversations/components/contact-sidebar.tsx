@@ -9,7 +9,7 @@ import { errorMessage } from '@/lib/error-message';
 import { strings } from '@/strings';
 import type { ConversationDetail } from '@app/shared';
 
-import { useDeleteContactData } from '../api';
+import { contactExportUrl, useDeleteContactData } from '../api';
 
 const SENSITIVE_KEY = /secret|token|password|auth|phone|address|birth|ssn|credit|card/i;
 
@@ -190,32 +190,39 @@ export function ContactSidebar({
           <p className="text-xs text-muted-foreground">
             {strings.conversations.detail.eraseContactHint}
           </p>
-          <ConfirmDialog
-            trigger={
-              <Button variant="destructive">{strings.conversations.detail.eraseContact}</Button>
-            }
-            title={strings.conversations.detail.eraseContact}
-            description={strings.conversations.detail.confirmEraseContact}
-            confirmLabel={
-              erase.isPending
-                ? strings.conversations.detail.erasingContact
-                : strings.conversations.detail.eraseContact
-            }
-            error={
-              erase.error === null
-                ? null
-                : (errorMessage(erase.error) ?? strings.conversations.detail.eraseFailed)
-            }
-            pending={erase.isPending}
-            onConfirm={(close) => {
-              erase.mutate(undefined, {
-                onSuccess: () => {
-                  close();
-                  onErased();
-                },
-              });
-            }}
-          />
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <a href={contactExportUrl(workspaceId, contact.id)} download>
+                {strings.conversations.detail.exportContact}
+              </a>
+            </Button>
+            <ConfirmDialog
+              trigger={
+                <Button variant="destructive">{strings.conversations.detail.eraseContact}</Button>
+              }
+              title={strings.conversations.detail.eraseContact}
+              description={strings.conversations.detail.confirmEraseContact}
+              confirmLabel={
+                erase.isPending
+                  ? strings.conversations.detail.erasingContact
+                  : strings.conversations.detail.eraseContact
+              }
+              error={
+                erase.error === null
+                  ? null
+                  : (errorMessage(erase.error) ?? strings.conversations.detail.eraseFailed)
+              }
+              pending={erase.isPending}
+              onConfirm={(close) => {
+                erase.mutate(undefined, {
+                  onSuccess: () => {
+                    close();
+                    onErased();
+                  },
+                });
+              }}
+            />
+          </div>
         </section>
       ) : null}
 

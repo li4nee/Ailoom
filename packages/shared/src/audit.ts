@@ -80,6 +80,7 @@ export const AUDIT_ACTIONS = [
   'conversation.tags_changed',
   'visitor.blocked',
   'visitor.unblocked',
+  'contact.data_exported',
   'contact.data_erased',
   'conversation.sla_breached',
   'agent_operations.updated',

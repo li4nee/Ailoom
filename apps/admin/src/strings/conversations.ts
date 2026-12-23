@@ -159,6 +159,7 @@ export const conversations = {
     deleteNote: 'Delete note',
     confirmDeleteNote: 'Delete this note? Its text will be cleared for everyone.',
     privacy: 'Privacy',
+    exportContact: 'Export visitor data',
     eraseContact: 'Erase visitor data',
     erasingContact: 'Erasing…',
     eraseContactHint:
