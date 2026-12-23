@@ -29,6 +29,7 @@ Choose a provider guide for its credential setup, access requirements, and a saf
 - [Pipedrive](/integrations/pipedrive/) — connect with a personal API token, or configure OAuth.
 - [Intercom](/integrations/intercom/) — use a private app token for your own workspace, or configure
   OAuth when each customer connects their own workspace.
+- [Salesforce](/integrations/salesforce/) — connect using OAuth to synchronize identified contacts with Salesforce.
 - [Zoho CRM](/integrations/zoho/) — choose the API origin for the correct data center before OAuth
   or manual bearer-token setup.
 - [Zendesk](/integrations/zendesk/) — use OAuth for contact sync or manual credentials for the
