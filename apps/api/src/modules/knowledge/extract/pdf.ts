@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { extractText, getDocumentProxy } from 'unpdf';
 
+import { ocrPdfPage, validatePdfOcrBounds, type PdfOcrOptions } from './pdf-ocr';
 import { qualityWarnings } from './quality';
 import { ExtractError, type ExtractResult } from './types';
+
+export type { PdfOcrOptions } from './pdf-ocr';
 
 /** A line holding only a form feed separates two pages; the chunker starts a chunk there. */
 export const PAGE_BREAK = '\f';
@@ -19,7 +22,7 @@ const MIN_CHARS_PER_PAGE = 20;
  */
 export async function extractPdf(
   data: Uint8Array,
-  opts: { maxPages?: number; rejectPageOverflow?: boolean } = {},
+  opts: { maxPages?: number; rejectPageOverflow?: boolean; ocr?: PdfOcrOptions | undefined } = {},
 ): Promise<ExtractResult> {
   const bytes = Buffer.from(data);
   if (isEncrypted(bytes)) {
@@ -44,13 +47,28 @@ export async function extractPdf(
     throw new ExtractError('unsupported_content', describe(error));
   }
 
-  const markdown = pages
-    .map((page) => page.replace(/\r\n?/g, '\n').trim())
-    .join(`\n${PAGE_BREAK}\n`)
-    .trim();
+  const resolvedPages = pages.map((page) => page.replace(/\r\n?/g, '\n').trim());
+  if (opts.ocr !== undefined) {
+    const sparseIndices = resolvedPages
+      .map((page, index) => (page.replace(/\s/g, '').length < MIN_CHARS_PER_PAGE ? index : -1))
+      .filter((index) => index >= 0);
+
+    if (sparseIndices.length > 0) {
+      validatePdfOcrBounds(bytes.byteLength, sparseIndices.length, opts.ocr);
+      for (const index of sparseIndices) {
+        const ocrText = await ocrPdfPage(pdf, index + 1, opts.ocr);
+        if (ocrText !== '') {
+          const existing = resolvedPages[index] ?? '';
+          resolvedPages[index] = existing === '' ? ocrText : `${existing}\n\n${ocrText}`;
+        }
+      }
+    }
+  }
+
+  const markdown = resolvedPages.join(`\n${PAGE_BREAK}\n`).trim();
 
   const characters = markdown.replace(/\s/g, '').length;
-  if (pages.length > 0 && characters / pages.length < MIN_CHARS_PER_PAGE) {
+  if (resolvedPages.length > 0 && characters / resolvedPages.length < MIN_CHARS_PER_PAGE) {
     throw new ExtractError(
       'pdf_no_text_layer',
       'The PDF has no text layer; it is probably a scan.',

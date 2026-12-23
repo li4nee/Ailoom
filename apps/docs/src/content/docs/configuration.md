@@ -61,6 +61,10 @@ changing a variable.
 | `UPLOAD_SCANNER_TIMEOUT_MS`    | no       | Maximum time to scan one customer upload.                                                                                       |
 | `CUSTOMER_UPLOAD_MAX_MB`       | no       | Maximum customer attachment size; limited to 20 MB for ClamAV streaming.                                                        |
 | `MAX_UPLOAD_MB`                | no       | Largest accepted upload, in megabytes.                                                                                          |
+| `PDF_OCR_ENABLED`              | no       | Enable local Tesseract OCR for scanned knowledge PDFs (`false` by default).                                                     |
+| `PDF_OCR_MAX_PAGES`            | no       | Maximum scanned PDF pages to OCR per document (1–500, default 20).                                                              |
+| `PDF_OCR_MAX_FILE_MB`          | no       | Maximum scanned PDF file size in MB eligible for OCR (1–100, default 10).                                                       |
+| `PDF_OCR_TIMEOUT_MS`           | no       | Per-page local OCR timeout in milliseconds (1000–120000, default 10000).                                                        |
 | `CRAWL_MAX_PAGES`              | no       | Maximum pages fetched for one sitemap source.                                                                                   |
 | `CRAWL_RESPECT_ROBOTS`         | no       | Honour `robots.txt` while crawling.                                                                                             |
 | `CRAWL_USER_AGENT`             | no       | User-Agent sent by the crawler.                                                                                                 |
@@ -83,6 +87,11 @@ changing a variable.
 - `AUTH_SECRET` and `ENCRYPTION_KEYS` accept comma-separated rotation lists. The first
   `AUTH_SECRET` signs and all verify; the highest `ENCRYPTION_KEYS` version encrypts and
   all decrypt.
+- **Scanned PDF OCR (`PDF_OCR_ENABLED`)**: disabled by default so scanned PDFs fail fast with
+  `pdf_no_text_layer`. When enabled, OCR runs locally in the worker via Tesseract over stdin/stdout
+  — document bytes never leave your host or hit an external OCR API. Keep `PDF_OCR_MAX_PAGES`,
+  `PDF_OCR_MAX_FILE_MB`, and `PDF_OCR_TIMEOUT_MS` bounded to protect worker CPU and memory on
+  large scans.
 - Compose-only variables (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `HTTP_PORT`,
   `HTTPS_PORT`, `VERSION`, `IMAGE_OWNER`) are documented in `.env.example` and the
   [self-hosting guide](/self-hosting/).

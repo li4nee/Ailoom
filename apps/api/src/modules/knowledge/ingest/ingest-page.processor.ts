@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 
 import { Clock } from '../../../common/clock';
 import { APP_CONFIG, type AppConfig } from '../../../common/config';
 import type { FetchPolicy } from '../../../common/safe-fetch';
+import { IMAGE_TEXT_EXTRACTOR, type ImageTextExtractor } from '../../../common/storage';
 import { asWorkspaceId } from '../../../db/ids';
 import { type JobHandler, JobProcessor, JobsService } from '../../../jobs';
 import { BotsRepository } from '../../bots';
@@ -68,6 +69,7 @@ export class IngestPageProcessor implements JobHandler<IngestPagePayload> {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     @Inject(CRAWL_FETCH_POLICY) private readonly policy: FetchPolicy,
     @Inject(FETCH_DEPS) private readonly fetchDeps: FetchDeps,
+    @Optional() @Inject(IMAGE_TEXT_EXTRACTOR) private readonly imageOcr?: ImageTextExtractor,
   ) {}
 
   async handle(payload: IngestPagePayload): Promise<void> {
@@ -167,8 +169,21 @@ export class IngestPageProcessor implements JobHandler<IngestPagePayload> {
         return extractPlain(page.body.toString('utf8'), 'text', fallbackTitle);
       case 'markdown':
         return extractPlain(page.body.toString('utf8'), 'markdown', fallbackTitle);
-      case 'pdf':
-        return extractPdf(page.body, { maxPages: this.config.crawl.maxPages });
+      case 'pdf': {
+        const imageOcr = this.imageOcr;
+        return extractPdf(page.body, {
+          maxPages: this.config.crawl.maxPages,
+          ocr:
+            this.config.pdfOcr.enabled && imageOcr !== undefined
+              ? {
+                  recognizeImage: (png, opts) => imageOcr.extract(png, opts),
+                  maxPages: this.config.pdfOcr.maxPages,
+                  maxFileBytes: this.config.pdfOcr.maxFileMb * 1024 * 1024,
+                  timeoutMs: this.config.pdfOcr.timeoutMs,
+                }
+              : undefined,
+        });
+      }
       case null:
         throw new IngestFailure('bad_content_type');
       default:

@@ -61,6 +61,10 @@ const DESCRIPTIONS: Record<ConfigEnvKey, string> = {
   CUSTOMER_UPLOAD_MAX_MB:
     'Maximum customer attachment size; limited to 20 MB for ClamAV streaming.',
   MAX_UPLOAD_MB: 'Largest accepted upload, in megabytes.',
+  PDF_OCR_ENABLED: 'Enable local Tesseract OCR for scanned knowledge PDFs (`false` by default).',
+  PDF_OCR_MAX_PAGES: 'Maximum scanned PDF pages to OCR per document (1–500, default 20).',
+  PDF_OCR_MAX_FILE_MB: 'Maximum scanned PDF file size in MB eligible for OCR (1–100, default 10).',
+  PDF_OCR_TIMEOUT_MS: 'Per-page local OCR timeout in milliseconds (1000–120000, default 10000).',
   CRAWL_MAX_PAGES: 'Maximum pages fetched for one sitemap source.',
   CRAWL_RESPECT_ROBOTS: 'Honour `robots.txt` while crawling.',
   CRAWL_USER_AGENT: 'User-Agent sent by the crawler.',
