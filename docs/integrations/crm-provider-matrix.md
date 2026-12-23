@@ -25,7 +25,7 @@ prompts, hidden instructions, generation traces, credentials, or provider reques
 | Pipedrive              | Yes            | API token or bearer      | No                  | v2 exact person search, then update or create      | None                                        | End-to-end delivery passed; test person deleted  | Verified |
 | Zendesk                | Yes            | API token via Basic auth | Yes                 | `create_or_update` user endpoint                   | Optional private ticket and status callback | Not run                                          | Beta     |
 | Intercom               | Yes            | Private workspace token  | No                  | Create, then update by ID on duplicate conflict    | None                                        | End-to-end delivery passed; test contact deleted | Verified |
-| Freshdesk              | Not yet        | API key via Basic auth   | Yes                 | Exact email autocomplete, then update or create    | None                                        | Not run                                          | Beta     |
+| Freshdesk              | No (API key)   | API key via Basic auth   | Yes                 | Exact email autocomplete, then update or create    | None                                        | Not run                                          | Beta     |
 
 **Beta connectors:** Salesforce, Microsoft Dynamics 365, Zoho CRM, Zendesk, and Freshdesk are
 labeled beta in the admin. They have offline contract tests but no recorded live delivery. Test

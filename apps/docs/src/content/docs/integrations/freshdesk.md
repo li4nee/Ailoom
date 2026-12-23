@@ -6,8 +6,11 @@ description: Set up and safely verify AiLoom's beta Freshdesk contact connector
 AiLoom's Freshdesk connector is **beta and contact-only**. It can create or update a Freshdesk
 contact using the visitor's name and email. It does not create tickets, handoff cases, conversation
 activities, or transcript records. Freshdesk OAuth is not available in AiLoom; connect with an API
-key instead. The connector has offline contract tests, but no live Freshdesk delivery has been
-recorded, so use a sandbox or test account before production.
+key instead. Freshdesk's REST API v2 authenticates external integrations via HTTP Basic auth with
+an agent API key rather than a public external OAuth 2.0 client flow (Freshworks' App SDK OAuth
+implementation is for apps hosted on the Freshworks Developer Platform). The connector has offline
+contract tests, but no live Freshdesk delivery has been recorded, so use a sandbox or test account
+before production.
 
 ## Before you connect
 
