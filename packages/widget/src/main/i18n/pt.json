@@ -51,5 +51,6 @@
   "formRequiredError": "Preencha cada campo obrigatório com uma resposta válida.",
   "formLengthError": "Encurte suas respostas antes de enviá-las.",
   "formDisclosure": "Suas respostas são adicionadas a esta conversa e processadas pela equipe de suporte e pela IA configurada. Não inclua senhas nem dados de pagamento.",
-  "formSubmitted": "Seus dados foram adicionados à conversa."
+  "formSubmitted": "Seus dados foram adicionados à conversa.",
+  "ratingFailed": "Não foi possível guardar a sua avaliação. Tente novamente."
 }
