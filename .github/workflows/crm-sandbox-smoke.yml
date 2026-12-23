@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: CRM sandbox smoke
+
+# Manual only: exercises one configured CRM sandbox at a time with operator-supplied secrets.
+# Never runs on push, pull request, or a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: CRM provider to smoke-test
+        type: choice
+        required: true
+        default: hubspot
+        options:
+          - hubspot
+          - salesforce
+          - dynamics365
+          - zoho
+          - pipedrive
+          - zendesk
+          - intercom
+          - freshdesk
+      auth_mode:
+        description: Optional auth mode override (default, oauth, api_key, api_token)
+        type: choice
+        required: true
+        default: default
+        options:
+          - default
+          - oauth
+          - api_key
+          - api_token
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.provider }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: sandbox smoke (${{ inputs.provider }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CRM_SMOKE_PROVIDER: ${{ inputs.provider }}
+      CRM_SMOKE_AUTH_MODE: ${{ inputs.auth_mode == 'default' && '' || inputs.auth_mode }}
+      CRM_SMOKE_HUBSPOT_TOKEN: ${{ inputs.provider == 'hubspot' && secrets.CRM_SMOKE_HUBSPOT_TOKEN || '' }}
+      CRM_SMOKE_SALESFORCE_TOKEN: ${{ inputs.provider == 'salesforce' && secrets.CRM_SMOKE_SALESFORCE_TOKEN || '' }}
+      CRM_SMOKE_SALESFORCE_BASE_URL: ${{ inputs.provider == 'salesforce' && vars.CRM_SMOKE_SALESFORCE_BASE_URL || '' }}
+      CRM_SMOKE_DYNAMICS365_TOKEN: ${{ inputs.provider == 'dynamics365' && secrets.CRM_SMOKE_DYNAMICS365_TOKEN || '' }}
+      CRM_SMOKE_DYNAMICS365_BASE_URL: ${{ inputs.provider == 'dynamics365' && vars.CRM_SMOKE_DYNAMICS365_BASE_URL || '' }}
+      CRM_SMOKE_ZOHO_TOKEN: ${{ inputs.provider == 'zoho' && secrets.CRM_SMOKE_ZOHO_TOKEN || '' }}
+      CRM_SMOKE_ZOHO_BASE_URL: ${{ inputs.provider == 'zoho' && vars.CRM_SMOKE_ZOHO_BASE_URL || '' }}
+      CRM_SMOKE_PIPEDRIVE_TOKEN: ${{ inputs.provider == 'pipedrive' && secrets.CRM_SMOKE_PIPEDRIVE_TOKEN || '' }}
+      CRM_SMOKE_ZENDESK_TOKEN: ${{ inputs.provider == 'zendesk' && secrets.CRM_SMOKE_ZENDESK_TOKEN || '' }}
+      CRM_SMOKE_ZENDESK_EMAIL: ${{ inputs.provider == 'zendesk' && vars.CRM_SMOKE_ZENDESK_EMAIL || '' }}
+      CRM_SMOKE_ZENDESK_BASE_URL: ${{ inputs.provider == 'zendesk' && vars.CRM_SMOKE_ZENDESK_BASE_URL || '' }}
+      CRM_SMOKE_INTERCOM_TOKEN: ${{ inputs.provider == 'intercom' && secrets.CRM_SMOKE_INTERCOM_TOKEN || '' }}
+      CRM_SMOKE_FRESHDESK_TOKEN: ${{ inputs.provider == 'freshdesk' && secrets.CRM_SMOKE_FRESHDESK_TOKEN || '' }}
+      CRM_SMOKE_FRESHDESK_BASE_URL: ${{ inputs.provider == 'freshdesk' && vars.CRM_SMOKE_FRESHDESK_BASE_URL || '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Run opt-in CRM sandbox smoke
+        run: >-
+          node scripts/crm-sandbox-smoke.mjs
+          --provider "$CRM_SMOKE_PROVIDER"
+          --summary-file "$GITHUB_STEP_SUMMARY"
+          --artifact-file "crm-sandbox-smoke-${CRM_SMOKE_PROVIDER}.json"
+      - name: Upload sanitized smoke summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: crm-sandbox-smoke-${{ inputs.provider }}
+          path: crm-sandbox-smoke-${{ inputs.provider }}.json
+          if-no-files-found: ignore

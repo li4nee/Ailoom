@@ -136,6 +136,23 @@ throwaway sandbox/developer account where available:
 Until a live smoke is recorded, describe the connector as **offline contract-tested**. A single
 provider result does not validate the others.
 
+### Automated opt-in sandbox smoke
+
+To run a repeatable, single-provider live contact smoke without modifying repository files:
+
+- **Local script:** `node scripts/crm-sandbox-smoke.mjs --provider <provider>`
+- **Manual GitHub Actions workflow:** `.github/workflows/crm-sandbox-smoke.yml` (`workflow_dispatch`
+  only; never runs on push, pull request, or schedule).
+
+Supply credentials via `CRM_SMOKE_<PROVIDER>_TOKEN` (plus `CRM_SMOKE_<PROVIDER>_BASE_URL` for
+tenant-specific providers and `CRM_SMOKE_ZENDESK_EMAIL` for Zendesk API-token auth). Providers
+without configured credentials skip with exit code `0` and a clear reason. The script runs the
+provider's health check, creates a synthetic `ailoom-crm-smoke-<timestamp>@example.com` contact,
+reads it back where supported, deletes the test record in a `finally` cleanup step, and redacts
+tokens, auth headers, and synthetic emails from logs and artifacts. Record the printed provider,
+date, result, and limits under **Recorded live checks** above without marking other providers
+verified.
+
 ## Delivery visibility
 
 The integration's **Test connection** action is a health check; it does not create a contact. For a
