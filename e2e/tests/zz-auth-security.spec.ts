@@ -41,9 +41,9 @@ function decodeBase32(value: string): Buffer {
   return Buffer.from(output);
 }
 
-function totp(secret: string, at = Date.now()): string {
+function totp(secret: string, step: number): string {
   const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(at / 30_000)));
+  counter.writeBigUInt64BE(BigInt(step));
   const digest = createHmac('sha1', decodeBase32(secret)).update(counter).digest();
   const offset = (digest.at(-1) ?? 0) & 0x0f;
   const binary =
@@ -54,9 +54,43 @@ function totp(secret: string, at = Date.now()): string {
   return String(binary % 1_000_000).padStart(6, '0');
 }
 
-async function nextTotp(secret: string, previous: string): Promise<string> {
-  await expect.poll(() => totp(secret), { intervals: [250], timeout: 35_000 }).not.toBe(previous);
-  return totp(secret);
+function currentTotpStep(): number {
+  return Math.floor(Date.now() / 30_000);
+}
+
+function totpForCurrentStep(secret: string): { code: string; step: number } {
+  const step = currentTotpStep();
+  return { code: totp(secret, step), step };
+}
+
+function conflictsWithConsumedStep(
+  secret: string,
+  code: string,
+  candidateStep: number,
+  lastStep: number,
+): boolean {
+  for (let step = Math.max(0, candidateStep - 2); step <= lastStep; step += 1) {
+    if (code === totp(secret, step)) return true;
+  }
+  return false;
+}
+
+async function nextTotp(
+  secret: string,
+  previous: { step: number },
+): Promise<{ code: string; step: number }> {
+  // The API accepts one counter of clock drift in either direction. Generate the next
+  // unconsumed counter immediately instead of waiting for a 30-second rollover.
+  let step = Math.max(previous.step + 1, currentTotpStep());
+  let code = totp(secret, step);
+  while (conflictsWithConsumedStep(secret, code, step, previous.step)) {
+    step += 1;
+    code = totp(secret, step);
+  }
+  await expect
+    .poll(currentTotpStep, { intervals: [250], timeout: 35_000 })
+    .toBeGreaterThanOrEqual(step - 1);
+  return { code, step };
 }
 
 test('admin configures SAML and the browser verifies the identity-provider redirect', async ({
@@ -131,6 +165,9 @@ test('account enables MFA, completes an MFA login, and disables MFA', async ({
   });
   try {
     await applyApiSession(page, api);
+    await json<{ id: string }>(
+      await api.post(`${API}/workspaces`, { data: { name: 'MFA Browser E2E' } }),
+    );
     await page.goto('/account');
     await expect(page.getByRole('heading', { name: 'Multi-factor authentication' })).toBeVisible();
     const mfaSection = page
@@ -141,7 +178,8 @@ test('account enables MFA, completes an MFA login, and disables MFA', async ({
     const secret = (await page.locator('section code').first().textContent())?.trim();
     if (secret === undefined || secret === '')
       throw new Error('MFA setup did not show its secret.');
-    const setupCode = totp(secret);
+    const setup = totpForCurrentStep(secret);
+    const setupCode = setup.code;
     await page.getByLabel('Authenticator code').fill(setupCode);
     await page.getByRole('button', { name: 'Verify and enable' }).click();
     await expect(
@@ -150,18 +188,19 @@ test('account enables MFA, completes an MFA login, and disables MFA', async ({
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await page.context().clearCookies();
-    const loginCode = await nextTotp(secret, setupCode);
+    const login = await nextTotp(secret, setup);
     await page.goto('/login');
     await page.getByLabel('Email').fill(OWNER.email);
     await page.getByLabel('Password', { exact: true }).fill(OWNER.password);
     await page.getByRole('button', { name: 'Log in' }).click();
-    await page.getByLabel('Authenticator code').fill(loginCode);
+    await page.getByLabel('Authenticator code').fill(login.code);
     await page.getByRole('button', { name: 'Log in' }).click();
     await expect(page).toHaveURL(/\/w\//);
 
     await page.goto('/account');
     await mfaSection.getByLabel('Current password').fill(OWNER.password);
-    await mfaSection.getByLabel('Authenticator code').fill(await nextTotp(secret, loginCode));
+    const disable = await nextTotp(secret, login);
+    await mfaSection.getByLabel('Authenticator code').fill(disable.code);
     await mfaSection.getByRole('button', { name: 'Disable MFA' }).click();
     await expect(page).toHaveURL(/\/login/);
     await json(await api.post(`${API}/auth/login`, { data: OWNER }));

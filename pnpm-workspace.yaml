@@ -28,6 +28,13 @@ overrides:
   # GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, and GHSA-4x64-245j-54h4 affect
   # all css-what versions before 8.1.0. Its parser/stringifier API is used transitively.
   css-what: ^8.1.0
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-5pwf-qwq7-cwxj,
+  # GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, and GHSA-qx47-vpjg-465w affect
+  # domutils through 4.0.2; 4.1.0 fixes the nested-tree CPU and stack-exhaustion issues.
+  'domutils@<=4.0.2': ^4.1.0
+  # Vite advisory: network-exposed development server permits remote code execution
+  # in >=8.3.0 <8.3.7. Pulled in transitively by the docs Astro tree.
+  vite@>=8.3.0 <8.3.7: ^8.3.7
 
 peerDependencyRules:
   allowedVersions:

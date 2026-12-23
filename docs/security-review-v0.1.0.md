@@ -17,6 +17,27 @@ through 7.0.6. The workspace now overrides that vulnerable range to `^7.1.0`;
 the lockfile resolves `cross-spawn` to 7.1.2, and
 `pnpm audit --prod --audit-level critical` reports no known vulnerabilities.
 
+## Follow-up — 2026-12-21
+
+The production audit flagged a critical advisory in `vite` >=8.3.0 <8.3.7
+(network-exposed development server permits remote code execution), reached
+transitively through the docs Astro tree. The workspace override now covers
+that range with `^8.3.7`; the lockfile resolves `vite` to 8.4.4, and
+`pnpm audit --prod --audit-level critical` reports no critical vulnerabilities
+(6 findings remain: 4 moderate, 2 high).
+
+## Follow-up — 2026-12-23
+
+GitHub Dependabot reported six `domutils` advisories affecting versions through
+4.0.2, covering excessive CPU use and stack exhaustion on deeply nested or wide
+trees. The workspace now overrides affected `domutils` versions to the patched
+4.1.x line; upstream fixed all six advisories in 4.1.0. The lockfile resolves
+every `domutils` path to 4.1.2, and `pnpm audit` reports zero vulnerabilities.
+After the override, the API unit suite passed (976 tests, 1 skipped, 7 todo),
+the widget suite passed (83), the admin suite passed (259), and all 23 browser
+E2E tests passed. The docs build generated 52 pages; workspace lint, typecheck,
+and build also passed.
+
 ## Follow-up — 2026-12-02
 
 GitHub code scanning flagged four dependency advisories: three in `minimatch`
