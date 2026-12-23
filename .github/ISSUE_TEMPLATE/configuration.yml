@@ -34,6 +34,12 @@ body:
     validations:
       required: true
 
+  - type: markdown
+    attributes:
+      value: |
+        ### Tests and documentation for the change
+        Add or update a focused automated test for configuration behavior or validation. Update the configuration reference and any affected setup documentation. For documentation-only changes, run the docs build and check affected links; code tests may not apply. In the PR, report the checks you ran and explain if tests or docs do not apply.
+
   - type: textarea
     id: additional
     attributes:
