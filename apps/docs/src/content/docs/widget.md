@@ -14,13 +14,13 @@ the visitor first opens it.
 
 ## Attributes
 
-| Attribute       | Values                             | Meaning                                                                                                            |
-| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `data-key`      | public key                         | Required; identifies the bot                                                                                       |
-| `data-position` | `right` (default), `left`          | Launcher and panel side                                                                                            |
-| `data-open`     | `true`                             | Open as soon as the page loads                                                                                     |
-| `data-locale`   | `en`, `es`, `fr`, `de`, `pt`, `hi` | Force UI language; regional tags such as `pt-BR` match the base language. Otherwise uses the browser, then English |
-| `async`         | —                                  | Recommended so the host page is not blocked                                                                        |
+| Attribute       | Values                                   | Meaning                                                                                                            |
+| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `data-key`      | public key                               | Required; identifies the bot                                                                                       |
+| `data-position` | `right` (default), `left`                | Launcher and panel side                                                                                            |
+| `data-open`     | `true`                                   | Open as soon as the page loads                                                                                     |
+| `data-locale`   | `en`, `es`, `fr`, `de`, `pt`, `hi`, `ja` | Force UI language; regional tags such as `pt-BR` match the base language. Otherwise uses the browser, then English |
+| `async`         | —                                        | Recommended so the host page is not blocked                                                                        |
 
 ## JavaScript API
 
@@ -37,7 +37,7 @@ off();
 
 Events: `open`, `close`, `message`. `on()` returns an unsubscribe function.
 
-The widget ships English, Spanish, French, German, Portuguese, and Hindi UI text. If no supported
+The widget ships English, Spanish, French, German, Portuguese, Hindi, and Japanese UI text. If no supported
 language is set with `data-locale`, it uses the visitor's browser language when available and falls
 back to English otherwise.
 
