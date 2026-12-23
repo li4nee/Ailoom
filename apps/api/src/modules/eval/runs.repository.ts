@@ -545,4 +545,86 @@ export class RunsRepository {
       nextCursor: hasMore ? encodeCursor(data.at(-1)?.id ?? '') : null,
     };
   }
+
+  /**
+   * Hard-deletes a bounded batch of expired evaluation runs and their results.
+   * Preserves queued/running runs, the latest completed run per dataset,
+   * runs referenced as a baseline by any retained run, and prompt-release gate evidence.
+   */
+  async deleteExpiredRuns(
+    cutoff: Date,
+    batchSize = 100,
+  ): Promise<{ deletedRuns: number; deletedResults: number }> {
+    return this.ds.transaction(async (manager) => {
+      const candidates = await manager.query<{ id: string; workspace_id: string }[]>(
+        `WITH latest_completed AS (
+           SELECT DISTINCT ON (workspace_id, dataset_id) id
+             FROM eval_runs
+            WHERE status = 'completed'
+            ORDER BY workspace_id, dataset_id, finished_at DESC NULLS LAST, created_at DESC, id DESC
+         ),
+         gate_evidence AS (
+           SELECT DISTINCT ON (r.workspace_id, r.bot_id, r.dataset_id, r.config->>'promptVersionId') r.id
+             FROM eval_runs r
+             JOIN bots b ON b.id = r.bot_id AND b.workspace_id = r.workspace_id
+            WHERE b.eval_gate IS NOT NULL
+              AND b.eval_gate->>'datasetId' = r.dataset_id::text
+              AND r.status = 'completed'
+              AND COALESCE((r.config->>'comparisonOnly')::boolean, false) = false
+              AND COALESCE(r.config->>'retrievalMode', 'vector') = b.retrieval_mode::text
+              AND COALESCE((r.summary->>'inconclusive')::boolean, false) = false
+            ORDER BY r.workspace_id, r.bot_id, r.dataset_id, r.config->>'promptVersionId',
+                     r.finished_at DESC NULLS LAST, r.created_at DESC, r.id DESC
+         )
+         SELECT r.id, r.workspace_id
+           FROM eval_runs r
+          WHERE COALESCE(r.finished_at, r.created_at) < $1
+            AND r.status NOT IN ('queued', 'running')
+            AND r.id NOT IN (SELECT id FROM latest_completed)
+            AND r.id NOT IN (SELECT id FROM gate_evidence)
+            AND NOT EXISTS (
+              SELECT 1
+                FROM eval_runs gate_recent
+                JOIN bots b ON b.id = gate_recent.bot_id AND b.workspace_id = gate_recent.workspace_id
+               WHERE gate_recent.id = r.id
+                 AND b.eval_gate IS NOT NULL
+                 AND b.eval_gate->>'datasetId' = gate_recent.dataset_id::text
+                 AND gate_recent.status = 'completed'
+                 AND gate_recent.finished_at >= now() - interval '7 days'
+            )
+            AND NOT EXISTS (
+              SELECT 1
+                FROM eval_runs child
+               WHERE child.baseline_run_id = r.id
+                 AND child.workspace_id = r.workspace_id
+            )
+          ORDER BY r.created_at ASC, r.id ASC
+          LIMIT $2
+          FOR UPDATE OF r SKIP LOCKED`,
+        [cutoff, batchSize],
+      );
+      if (candidates.length === 0) return { deletedRuns: 0, deletedResults: 0 };
+
+      const runIds = candidates.map((row) => row.id);
+      const deletedResultsRows = await manager.query<{ id: string }[]>(
+        `DELETE FROM eval_results res
+          USING eval_runs r
+         WHERE res.run_id = r.id
+           AND res.workspace_id = r.workspace_id
+           AND r.id = ANY($1::uuid[])
+         RETURNING res.id`,
+        [runIds],
+      );
+      const deletedRunsRows = await manager.query<{ id: string }[]>(
+        `DELETE FROM eval_runs
+          WHERE id = ANY($1::uuid[])
+         RETURNING id`,
+        [runIds],
+      );
+      return {
+        deletedRuns: deletedRunsRows.length,
+        deletedResults: deletedResultsRows.length,
+      };
+    });
+  }
 }

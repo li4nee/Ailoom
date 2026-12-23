@@ -227,6 +227,7 @@ describe('loadConfig', () => {
     ['NODE_ENV', 'staging'],
     ['STORAGE_DIR', 'relative/dir'],
     ['RETENTION_TRACES_DAYS', '-1'],
+    ['RETENTION_EVAL_RUNS_DAYS', '-1'],
     ['ACCESS_TOKEN_TTL_MIN', 'abc'],
   ])('rejects %s=%s', (name, value) => {
     expect(() => loadConfig({ ...valid, [name]: value })).toThrow(new RegExp(`- ${name}: `));

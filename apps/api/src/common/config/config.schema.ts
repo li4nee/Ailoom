@@ -86,7 +86,12 @@ export interface AppConfig {
   /** The local embedding model new bots start with; existing bots keep theirs. */
   localEmbeddingModel: LocalEmbeddingModelId;
   logLevel: LogLevel;
-  retention: { conversationsDays: number; tracesDays: number; sessionsDays: number };
+  retention: {
+    conversationsDays: number;
+    tracesDays: number;
+    sessionsDays: number;
+    evalRunsDays: number;
+  };
   crmOAuthClients: Partial<Record<IntegrationProvider, { clientId: string; clientSecret: string }>>;
 }
 
@@ -147,6 +152,7 @@ export const CONFIG_ENV_KEYS = [
   'RETENTION_CONVERSATIONS_DAYS',
   'RETENTION_TRACES_DAYS',
   'RETENTION_SESSIONS_DAYS',
+  'RETENTION_EVAL_RUNS_DAYS',
 ] as const;
 
 export type ConfigEnvKey = (typeof CONFIG_ENV_KEYS)[number];
@@ -438,6 +444,7 @@ export const envSchema = z
     RETENTION_CONVERSATIONS_DAYS: withDefault('0', integer(0)),
     RETENTION_TRACES_DAYS: withDefault('90', integer(0)),
     RETENTION_SESSIONS_DAYS: withDefault('90', integer(0)),
+    RETENTION_EVAL_RUNS_DAYS: withDefault('180', integer(0)),
   } satisfies Record<ConfigEnvKey, z.ZodType>)
   // Cross-field rules. `when: always` keeps them running next to per-variable problems so
   // that one boot attempt reports everything. A variable that failed its own check holds

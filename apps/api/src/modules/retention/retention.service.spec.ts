@@ -46,6 +46,7 @@ describe('RetentionService', () => {
       sessionsDays: 30,
       conversationsDays: 60,
       tracesDays: 90,
+      evalRunsDays: 180,
     });
 
     service.onApplicationBootstrap();
@@ -63,6 +64,7 @@ describe('RetentionService', () => {
       { name: 'trace.retention', payload: { olderThanDays: 90 }, startAfter: 10 },
       { name: 'notification.retention', payload: {}, startAfter: 15 },
       { name: 'customer_upload.retention', payload: {}, startAfter: 20 },
+      { name: 'eval.retention', payload: { olderThanDays: 180 }, startAfter: 25 },
     ]);
   });
 
@@ -72,6 +74,7 @@ describe('RetentionService', () => {
       sessionsDays: 0,
       conversationsDays: 0,
       tracesDays: 0,
+      evalRunsDays: 0,
     });
 
     service.onApplicationBootstrap();
@@ -91,6 +94,7 @@ describe('RetentionService', () => {
       sessionsDays: 30,
       conversationsDays: 0,
       tracesDays: 0,
+      evalRunsDays: 0,
     });
 
     service.onApplicationBootstrap();
@@ -111,7 +115,7 @@ describe('RetentionService', () => {
   it('waits for the next day when started after 03:00 UTC', async () => {
     vi.useFakeTimers();
     const { service, clock, calls } = build(
-      { sessionsDays: 30, conversationsDays: 0, tracesDays: 0 },
+      { sessionsDays: 30, conversationsDays: 0, tracesDays: 0, evalRunsDays: 0 },
       new Date('2026-11-16T04:00:00.000Z'),
     );
 
