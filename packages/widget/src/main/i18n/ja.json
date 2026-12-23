@@ -40,5 +40,6 @@
   "privacy": "プライバシー",
   "connecting": "接続中…",
   "agentJoined": "担当者がチャットに参加しました。",
-  "poweredBy": "提供元：Ailoom"
+  "poweredBy": "提供元：Ailoom",
+  "ratingFailed": "評価を保存できませんでした。もう一度お試しください。"
 }
